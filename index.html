@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0d1b1b" />
   <meta name="description" content="Marketing, product, growth, strategy and finance frameworks with worksheets and project notes." />
   <link rel="manifest" href="manifest.webmanifest" />
@@ -848,11 +848,137 @@
       * { transition: none !important; animation: none !important; }
       .card:hover, .primary-btn:hover, .secondary-btn:hover, .filter-btn:hover { transform: none; }
     }
+
+    /* ===== Layout pass: less chrome, phone-first ===== */
+    * { -webkit-tap-highlight-color: transparent; }
+    button { touch-action: manipulation; }
+    body {
+      padding: calc(14px + env(safe-area-inset-top, 0px)) calc(16px + env(safe-area-inset-right, 0px)) calc(48px + env(safe-area-inset-bottom, 0px)) calc(16px + env(safe-area-inset-left, 0px));
+    }
+    body:has(.modal-backdrop.open) { overflow: hidden; }
+
+    .topbar { flex-wrap: nowrap; gap: 12px; padding-bottom: 0; margin-bottom: 10px; border-bottom: 0; }
+    .mascot { width: 36px; height: 36px; }
+    h1 { font-size: 1.35rem; margin-bottom: 0; }
+    .topbar .subtitle { font-size: 0.85rem; }
+    .topbar-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .topbar-actions .results-meta { margin: 0; }
+    .project-select { max-width: 200px; text-overflow: ellipsis; }
+    .menu-wrap { position: relative; }
+    .menu {
+      position: absolute; right: 0; top: calc(100% + 8px); min-width: 230px; z-index: 60;
+      display: flex; flex-direction: column; padding: 6px;
+      background: var(--surface-card); border: 1px solid var(--hairline); border-radius: 14px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+    }
+    .menu-item {
+      background: none; border: 0; border-radius: 10px; padding: 0 14px; min-height: 44px; text-align: left;
+      font-family: inherit; font-size: 0.92rem; font-weight: 600; color: var(--ink); cursor: pointer;
+    }
+    .menu-item:hover { background: var(--surface-soft); }
+    .menu-sep { height: 1px; background: var(--hairline); margin: 4px 6px; }
+
+    .controls {
+      position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; gap: 8px;
+      margin: 0 -16px 10px; padding: 8px 16px 10px; background: var(--canvas);
+      border-bottom: 1px solid var(--hairline-soft);
+    }
+    .search-row { flex-wrap: nowrap; }
+    .search-input { min-width: 0; height: 44px; }
+    .tag-select { height: 44px; max-width: 160px; }
+    .chip-row { display: flex; gap: 8px; overflow-x: auto; margin: 0 -16px; padding: 2px 16px; scrollbar-width: none; }
+    .chip-row::-webkit-scrollbar { display: none; }
+    .filter-bar { flex-wrap: nowrap; }
+    .filter-btn { flex: none; white-space: nowrap; min-height: 36px; box-shadow: none; }
+    .finder-chip { background: transparent; border-style: dashed; color: var(--ink); }
+    .results-meta:empty { display: none; }
+    .results-meta { margin-bottom: 10px; }
+
+    /* cards: scannable, not boxed-in */
+    .grid { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+    .card { padding: 16px 18px; }
+    .card-top { margin-bottom: 8px; }
+    .card .badge { background: none; border: 0; padding: 0; color: var(--mute); font-size: 0.78rem; }
+    .card .badge-saved-work { background: var(--clay-lemon); color: #0a0a0a; padding: 2px 9px; }
+    .card h2 { font-size: 1.08rem; margin-bottom: 4px; }
+    .card p {
+      font-size: 0.88rem; margin-bottom: 10px;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .card-meta-row { margin-bottom: 0; }
+    .fav-btn { position: relative; }
+    .fav-btn::after { content: ""; position: absolute; inset: -6px; }
+
+    /* modal header stays reachable; key parts as chips */
+    .modal { overscroll-behavior: contain; max-height: 90dvh; }
+    .modal-header {
+      position: sticky; top: 0; z-index: 2; flex-wrap: nowrap; background: var(--surface-card);
+      margin: -24px -24px 12px; padding: 16px 24px 10px;
+    }
+    .modal-actions { flex-wrap: nowrap; flex-shrink: 0; }
+    #modal-pillars { display: flex; flex-wrap: wrap; gap: 6px; }
+    .part-chip { background: var(--surface-card); border: 1px solid var(--hairline); border-radius: 9999px; padding: 4px 12px; font-size: 0.85rem; font-weight: 600; color: var(--ink); }
+
+    @media (hover: none) {
+      .card:hover { transform: none; box-shadow: var(--clay-shadow); border-color: var(--hairline); }
+      .primary-btn:hover, .secondary-btn:hover, .filter-btn:hover { transform: none; box-shadow: var(--clay-shadow); }
+    }
+
+    @media (max-width: 640px) {
+      body { padding-left: calc(12px + env(safe-area-inset-left, 0px)); padding-right: calc(12px + env(safe-area-inset-right, 0px)); }
+      .topbar .subtitle, #project-stats { display: none; }
+      .mascot { width: 32px; height: 32px; }
+      h1 { font-size: 1.1rem; }
+      .project-select { max-width: 34vw; height: 40px; }
+      .controls { margin: 0 -12px 8px; padding: 8px 12px 8px; }
+      .chip-row { margin: 0 -12px; padding: 2px 12px; }
+      .tag-select { max-width: 112px; }
+      input, select, textarea { font-size: 16px !important; }
+      .grid { grid-template-columns: 1fr; gap: 10px; }
+      .card { padding: 14px 16px; border-radius: 16px; }
+      .fav-btn { width: 36px; height: 36px; }
+
+      .modal-backdrop { align-items: flex-end; padding: 0; }
+      .modal {
+        max-width: none !important; width: 100%; max-height: 92dvh; border-radius: 22px 22px 0 0;
+        box-shadow: none !important; padding: 16px 16px calc(20px + env(safe-area-inset-bottom, 0px));
+        animation: sheet-up 0.22s ease-out;
+      }
+      .modal-header { margin: -16px -16px 10px; padding: 14px 16px 10px; }
+      .modal-tabs .tab-btn { flex: 1; min-height: 40px; }
+      .form-actions .primary-btn, .form-actions .secondary-btn { flex: 1; }
+    }
+    @keyframes sheet-up { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+    /* ===== Density pass ===== */
+    .card { position: relative; }
+    .card .fav-btn { position: absolute; top: 12px; right: 12px; }
+    .card-top { padding-right: 44px; min-height: 24px; margin-bottom: 6px; }
+    .group-title {
+      grid-column: 1 / -1; display: flex; align-items: baseline; gap: 8px; margin: 14px 0 0;
+      font-size: 1rem; font-weight: 700; color: var(--ink);
+    }
+    .group-title:first-child { margin-top: 0; }
+    .group-title span { font-size: 0.8rem; font-weight: 600; color: var(--mute); }
+    .is-grouped .card .badge:not(.badge-custom):not(.badge-saved-work) { display: none; }
+    .is-grouped .card-top { min-height: 0; margin-bottom: 0; }
+    .is-grouped .card h2 { padding-right: 40px; }
+    .is-grouped .card-top:not(:has(.badge-custom, .badge-saved-work)) { height: 0; min-height: 0; margin: 0; overflow: visible; }
+    @media (max-width: 640px) {
+      .project-select { max-width: 34vw; }
+      .topbar { gap: 8px; }
+      .topbar-actions { gap: 8px; }
+      .brand-row { min-width: 0; }
+      .h1-extra { display: none; }
+      .card .fav-btn { top: 8px; right: 8px; }
+      .card-top { padding-right: 40px; }
+      .group-title { margin-top: 10px; }
+    }
   </style>
 </head>
 <body class="dark">
   <div class="container">
-    <header>
+    <header class="topbar">
       <div class="brand-row">
         <svg class="mascot" viewBox="0 0 44 44" fill="none" aria-hidden="true">
           <rect x="2" y="2" width="40" height="40" rx="14" fill="#ffb084" stroke="#0a0a0a" stroke-width="1.8" />
@@ -861,45 +987,42 @@
           <circle cx="25" cy="28" r="6" fill="#fbbd41" stroke="#0a0a0a" stroke-width="1.6" />
         </svg>
         <div>
-          <h1>Frameworks Library</h1>
-          <p class="subtitle">40 playbooks with calculators, worksheets, and notes for each project.</p>
+          <h1>Frameworks<span class="h1-extra"> Library</span></h1>
+          <p class="subtitle">40 playbooks with worksheets and notes for each project.</p>
         </div>
       </div>
-      <div class="header-actions">
-        <button type="button" id="theme-toggle-btn" class="secondary-btn">Light mode</button>
-        <button type="button" id="open-finder-btn" class="secondary-btn">Find a framework</button>
-        <button type="button" id="export-btn" class="secondary-btn">Export workspace</button>
-        <button type="button" id="import-btn" class="secondary-btn">Import workspace</button>
-        <button type="button" id="install-btn" class="secondary-btn" hidden>Install app</button>
-        <input type="file" id="import-file-input" accept=".json,application/json" style="display: none;" />
-        <button type="button" id="open-add-btn" class="primary-btn">Add framework</button>
+      <div class="topbar-actions">
+        <select id="project-select" class="project-select" aria-label="Select project"></select>
+        <span id="project-stats" class="results-meta"></span>
+        <div class="menu-wrap">
+          <button type="button" id="menu-btn" class="secondary-btn" aria-haspopup="true" aria-expanded="false" aria-controls="menu">Menu</button>
+          <div id="menu" class="menu" hidden>
+            <button type="button" id="new-project-btn" class="menu-item">New project</button>
+            <button type="button" id="copy-project-btn" class="menu-item">Copy project summary</button>
+            <button type="button" id="open-add-btn" class="menu-item">Add framework</button>
+            <div class="menu-sep"></div>
+            <button type="button" id="export-btn" class="menu-item">Export workspace</button>
+            <button type="button" id="import-btn" class="menu-item">Import workspace</button>
+            <input type="file" id="import-file-input" accept=".json,application/json" style="display: none;" />
+            <button type="button" id="install-btn" class="menu-item" hidden>Install app</button>
+            <div class="menu-sep"></div>
+            <button type="button" id="theme-toggle-btn" class="menu-item">Light mode</button>
+          </div>
+        </div>
       </div>
     </header>
 
-    <section class="project-bar" aria-label="Workspace projects">
-      <div class="project-left">
-        <span class="project-label">Project</span>
-        <select id="project-select" class="project-select" aria-label="Select project workspace"></select>
-        <button type="button" id="new-project-btn" class="secondary-btn small-btn">New project</button>
-        <button type="button" id="copy-project-btn" class="secondary-btn small-btn">Copy project summary</button>
-      </div>
-      <span id="project-stats" class="results-meta" style="margin-bottom: 0;"></span>
-    </section>
-
-    <section class="controls" aria-label="Filter and search frameworks">
+    <section class="controls" aria-label="Search and filter frameworks">
       <div class="search-row">
-        <input
-          type="search"
-          id="search-input"
-          class="search-input"
-          placeholder="Search frameworks, tags, or your notes (press /)"
-          aria-label="Search frameworks"
-        />
+        <input type="search" id="search-input" class="search-input" placeholder="Search frameworks" title="Press / to search" aria-label="Search frameworks" />
         <select id="tag-select" class="tag-select" aria-label="Filter by tag">
-          <option value="All">All Tags</option>
+          <option value="All">All tags</option>
         </select>
       </div>
-      <div id="filter-bar" class="filter-bar" role="group" aria-label="Filter by category"></div>
+      <div class="chip-row">
+        <div id="filter-bar" class="filter-bar" role="group" aria-label="Filter by category"></div>
+        <button type="button" id="open-finder-btn" class="filter-btn finder-chip">Help me choose</button>
+      </div>
     </section>
 
     <p id="results-meta" class="results-meta"></p>
@@ -913,7 +1036,7 @@
       <div class="modal-header">
         <span id="modal-badge" class="badge"></span>
         <div class="modal-actions">
-          <button type="button" id="copy-md-btn" class="secondary-btn small-btn">Copy Markdown</button>
+          <button type="button" id="copy-md-btn" class="secondary-btn small-btn" title="Copy as Markdown">Copy</button>
           <button type="button" id="modal-delete-btn" class="delete-btn" style="display: none;">Delete</button>
           <button type="button" id="modal-fav-btn" class="fav-btn" aria-label="Toggle favorite">☆</button>
           <button type="button" id="modal-close-btn" class="close-btn" aria-label="Close details">&times;</button>
@@ -1616,7 +1739,7 @@
         return matchesCat && matchesTag && matchesSearch;
       });
 
-      resultsMetaEl.textContent = `Showing ${filtered.length} of ${all.length} frameworks`;
+      resultsMetaEl.textContent = filtered.length === all.length ? "" : `Showing ${filtered.length} of ${all.length}`;
 
       if (filtered.length === 0) {
         listEl.innerHTML = activeCategory === "Saved" && !query
@@ -1627,12 +1750,21 @@
         return;
       }
 
+      const grouped = activeCategory === "All" && activeTag === "All" && !query;
+      if (grouped) filtered.sort((a, b) => categories.indexOf(a.category) - categories.indexOf(b.category));
+      let lastCat = null;
+      listEl.classList.toggle("is-grouped", grouped);
       listEl.innerHTML = filtered
         .map((fw) => {
           const isFav = favSet.has(fw.id);
           const worked = hasSavedWork(fw.id);
           const tagsStr = (fw.tags || []).slice(0, 2).join(" · ");
-          return `
+          let head = "";
+          if (grouped && fw.category !== lastCat) {
+            lastCat = fw.category;
+            head = `<h3 class="group-title">${fw.category}<span>${filtered.filter((x) => x.category === fw.category).length}</span></h3>`;
+          }
+          return `${head}
             <article class="card cat-${fw.category.toLowerCase()}${worked ? " has-work" : ""}" data-id="${esc(fw.id)}" tabindex="0" role="button" aria-label="Open ${esc(fw.name)}">
               <div class="card-top">
                 <div class="badge-group">
@@ -1657,7 +1789,6 @@
                 ${tagsStr ? `<span>· ${esc(tagsStr)}</span>` : ""}
                 ${fw.calc ? `<span>· Calculator</span>` : ""}
               </div>
-              <div class="pillars"><strong>Key parts:</strong> ${esc(fw.pillars)}</div>
             </article>
           `;
         })
@@ -1846,7 +1977,7 @@
       modalBadgeEl.textContent = fw.category;
       modalTitleEl.textContent = fw.name;
       modalSummaryEl.textContent = fw.summary;
-      modalPillarsEl.textContent = fw.pillars;
+      modalPillarsEl.innerHTML = fw.pillars.split("·").map((s) => s.trim()).filter(Boolean).map((s) => `<span class="part-chip">${esc(s)}</span>`).join("");
       modalWhenEl.textContent = fw.whenToUse || "No usage notes added yet.";
       modalExampleEl.textContent = fw.example || "No example added yet.";
       modalDeleteBtnEl.style.display = fw.isCustom ? "inline-block" : "none";
@@ -2305,6 +2436,17 @@
       else if (activeModalId) { modalPushed = false; closeModal(); }
     });
     if (hashId()) openModal(hashId());
+
+    const menuBtnEl = document.getElementById("menu-btn");
+    const menuEl = document.getElementById("menu");
+    function setMenu(open) {
+      menuEl.hidden = !open;
+      menuBtnEl.setAttribute("aria-expanded", String(open));
+    }
+    menuBtnEl.addEventListener("click", (e) => { e.stopPropagation(); setMenu(menuEl.hidden); });
+    menuEl.addEventListener("click", (e) => { if (e.target.closest("button")) setMenu(false); });
+    document.addEventListener("click", (e) => { if (!menuEl.hidden && !e.target.closest(".menu-wrap")) setMenu(false); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !menuEl.hidden) { setMenu(false); menuBtnEl.focus(); } });
 
     if ("serviceWorker" in navigator && location.protocol !== "file:") {
       window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
