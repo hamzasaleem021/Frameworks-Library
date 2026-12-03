@@ -980,6 +980,22 @@
       .card-top { padding-right: 40px; }
       .group-title { margin-top: 10px; }
     }
+
+    /* ===== Learn ===== */
+    .learn-chip { background: var(--clay-lemon); color: #0a0a0a; border-color: transparent; font-weight: 700; }
+    .learn-modal { max-width: 520px; }
+    .learn-modal .modal-actions select { height: 36px; max-width: 160px; font-size: 0.85rem; background: var(--surface-soft); color: var(--ink); border: 1px solid var(--hairline); border-radius: 9999px; padding: 0 12px; font-family: inherit; }
+    .learn-meta { display: flex; justify-content: space-between; color: var(--mute); font-size: 0.8rem; }
+    .learn-bar { height: 4px; background: var(--hairline); border-radius: 4px; margin: 6px 0 14px; overflow: hidden; }
+    .learn-bar > span { display: block; height: 100%; background: var(--clay-lemon); transition: width 0.2s; }
+    .learn-card { min-height: 240px; display: flex; flex-direction: column; justify-content: center; gap: 12px; }
+    .learn-card h2 { font-size: 1.6rem; margin: 0; }
+    .learn-q { color: var(--mute); font-size: 0.9rem; margin: 0; }
+    .learn-big { font-size: 1.1rem; line-height: 1.5; margin: 0; color: var(--ink); }
+    .learn-hint { color: var(--mute); font-size: 0.85rem; margin: 0; }
+    .learn-parts { display: flex; flex-wrap: wrap; gap: 6px; }
+    .learn-actions { display: flex; gap: 10px; margin-top: 14px; }
+    .learn-actions button { flex: 1; min-height: 48px; }
   </style>
 </head>
 <body class="dark">
@@ -1026,6 +1042,7 @@
         </select>
       </div>
       <div class="chip-row">
+        <button type="button" id="open-learn-btn" class="filter-btn learn-chip">Learn</button>
         <div id="filter-bar" class="filter-bar" role="group" aria-label="Filter by category"></div>
         <button type="button" id="open-finder-btn" class="filter-btn finder-chip">Help me choose</button>
       </div>
@@ -1140,6 +1157,19 @@
       </div>
 
       <div id="finder-results" class="finder-recs"></div>
+    </div>
+  </div>
+
+  <div id="learn-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="learn-title">
+    <div class="modal learn-modal">
+      <div class="modal-header">
+        <h2 id="learn-title" style="margin: 0;">Learn</h2>
+        <div class="modal-actions">
+          <select id="learn-deck" aria-label="Deck"></select>
+          <button type="button" id="learn-close-btn" class="close-btn" aria-label="Close">&times;</button>
+        </div>
+      </div>
+      <div id="learn-body"></div>
     </div>
   </div>
 
@@ -1609,6 +1639,14 @@
     const STORAGE_KEY = "frameworks_library_workspace_v2";
     const categories = ["All", "Saved", "In progress", "Marketing", "Product", "Growth", "Strategy", "Finance", "Consulting", "Founders"];
 
+    function cleanLearn(l) {
+      const out = {}, re = /^\d{4}-\d{2}-\d{2}$/;
+      Object.entries(l && typeof l === "object" ? l : {}).forEach(([k, v]) => {
+        if (v && Number.isFinite(v.b) && re.test(v.d)) out[k.replace(/[^\w-]/g, "")] = { b: Math.max(0, Math.min(5, v.b | 0)), d: v.d, s: re.test(v.s) ? v.s : v.d };
+      });
+      return out;
+    }
+
     function normalizeState(s) {
       const safeId = (v) => String(v ?? "").replace(/[^\w-]/g, "").slice(0, 60);
       const plain = (v) => (v && typeof v === "object" && !Array.isArray(v) ? v : {});
@@ -1635,7 +1673,7 @@
         }));
       if (!projects.length) return createDefaultState();
       const active = projects.some((p) => p.id === s.activeProjectId) ? s.activeProjectId : projects[0].id;
-      return { activeProjectId: active, projects, customFrameworks: custom };
+      return { activeProjectId: active, projects, customFrameworks: custom, learn: cleanLearn(s && s.learn) };
     }
 
     function createDefaultState() {
@@ -2563,6 +2601,139 @@
       else if (activeModalId) { modalPushed = false; closeModal(); }
     });
     if (hashId()) openModal(hashId());
+
+    // ===== Learn: short active-recall sessions =====
+    const LEARN_DAYS = [1, 1, 3, 7, 21, 60];
+    const learnBackdropEl = document.getElementById("learn-backdrop");
+    const learnBodyEl = document.getElementById("learn-body");
+    const learnDeckEl = document.getElementById("learn-deck");
+    const learnChipEl = document.getElementById("open-learn-btn");
+    let learnDeck = "All", learnExtra = 0, session = null;
+
+    const dayStr = (off = 0) => {
+      const d = new Date();
+      d.setDate(d.getDate() + off);
+      return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    };
+    const learnState = () => (appState.learn = appState.learn || {});
+    const partsOf = (fw) => fw.pillars.split("·").map((s) => s.trim()).filter(Boolean);
+    const partChips = (fw) => `<div class="learn-parts">${partsOf(fw).map((p) => `<span class="part-chip">${esc(p)}</span>`).join("")}</div>`;
+    const shuffle = (a) => { const r = [...a]; for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; };
+
+    function deckFrameworks(deck = learnDeck) {
+      const all = getAllFrameworks();
+      if (deck === "All") return all;
+      if (deck === "Starred") { const fav = new Set(getActiveProject().favorites); return all.filter((f) => fav.has(f.id)); }
+      return all.filter((f) => f.category === deck);
+    }
+    function updateLearnChip() {
+      const L = learnState(), t = dayStr();
+      const n = getAllFrameworks().filter((f) => L[f.id] && L[f.id].d <= t).length;
+      learnChipEl.textContent = n ? `Learn · ${n} due` : "Learn";
+    }
+
+    function startSession() {
+      const L = learnState(), t = dayStr(), fws = deckFrameworks();
+      const due = shuffle(fws.filter((f) => L[f.id] && L[f.id].d <= t)).slice(0, 10);
+      const newToday = Object.values(L).filter((x) => x.s === t).length;
+      const room = Math.max(0, 5 + learnExtra - newToday);
+      const unseen = fws.filter((f) => !L[f.id]);
+      const fresh = unseen.slice(0, Math.min(room, Math.max(0, 10 - due.length)));
+      session = {
+        queue: [...due.map((fw) => ({ fw, isNew: false, retry: false })), ...fresh.map((fw) => ({ fw, isNew: true, retry: false }))],
+        i: 0, got: 0, missed: 0, left: unseen.length - fresh.length, stage: "recall"
+      };
+      if (session.queue[0] && session.queue[0].isNew) session.stage = "study";
+      renderLearn();
+    }
+
+    function renderLearn() {
+      const s = session, total = s.queue.length;
+      if (!total || s.i >= total) return renderLearnDone();
+      const item = s.queue[s.i], fw = item.fw, L = learnState();
+      const rev = !item.isNew && L[fw.id] && L[fw.id].b >= 2;
+      let card, actions;
+      if (s.stage === "study") {
+        card = `<p class="learn-q">New. Read it once.</p><h2>${esc(fw.name)}</h2><p class="learn-big">${esc(fw.summary)}</p>${partChips(fw)}<p class="learn-hint">${esc(fw.example)}</p>`;
+        actions = `<button type="button" class="primary-btn" data-learn="cover">Cover it and recall</button>`;
+      } else if (s.stage === "recall") {
+        card = rev
+          ? `<p class="learn-q">Which framework is this? Name it, then its parts.</p><p class="learn-big">${esc(fw.summary)}</p>`
+          : `<p class="learn-q">Recall the parts of</p><h2>${esc(fw.name)}</h2><p class="learn-hint">Say them to yourself, then reveal.</p>`;
+        actions = `<button type="button" class="primary-btn" data-learn="reveal">Reveal</button>`;
+      } else {
+        card = `${rev ? `<h2>${esc(fw.name)}</h2>` : ""}${partChips(fw)}<p class="learn-hint">${esc(fw.summary)}</p>`;
+        actions = `<button type="button" class="secondary-btn" data-learn="missed">Missed it</button><button type="button" class="primary-btn" data-learn="got">Got it</button>`;
+      }
+      learnBodyEl.innerHTML = `<div class="learn-meta"><span>${s.i + 1} of ${total}</span><span>${esc(fw.category)}</span></div><div class="learn-bar"><span style="width:${(s.i / total) * 100}%"></span></div><div class="learn-card">${card}</div><div class="learn-actions">${actions}</div>`;
+      const pb = learnBodyEl.querySelector(".primary-btn");
+      if (pb) pb.focus();
+    }
+
+    function renderLearnDone() {
+      const s = session, L = learnState(), fws = deckFrameworks(), t = dayStr();
+      const mastered = fws.filter((f) => L[f.id] && L[f.id].b >= 4).length;
+      const next = fws.filter((f) => L[f.id] && L[f.id].d > t).map((f) => L[f.id].d).sort()[0];
+      const title = !s.queue.length ? (fws.length ? "Nothing due" : "Empty deck") : "Done for now";
+      const detail = !fws.length ? "Star some frameworks, or pick another deck." : `${mastered} of ${fws.length} mastered${next ? ` · next review ${next === dayStr(1) ? "tomorrow" : next}` : ""}`;
+      learnBodyEl.innerHTML = `<div class="learn-card"><h2>${title}</h2>${s.queue.length ? `<p class="learn-big">${s.got} recalled · ${s.missed} missed</p>` : ""}<p class="learn-hint">${esc(detail)}</p></div><div class="learn-actions">${s.left > 0 ? `<button type="button" class="secondary-btn" data-learn="more">Learn 5 more</button>` : ""}<button type="button" class="primary-btn" data-learn="done">Done</button></div>`;
+      const pb = learnBodyEl.querySelector(".primary-btn");
+      if (pb) pb.focus();
+    }
+
+    function gradeCard(item, ok) {
+      const L = learnState(), t = dayStr();
+      if (!item.retry) {
+        const cur = L[item.fw.id] || { b: 0, d: t, s: t };
+        cur.b = ok ? Math.min(5, cur.b + 1) : 0;
+        cur.d = dayStr(LEARN_DAYS[cur.b]);
+        L[item.fw.id] = cur;
+        ok ? session.got++ : session.missed++;
+        if (!ok) session.queue.push({ fw: item.fw, isNew: false, retry: true });
+        saveAppState();
+        updateLearnChip();
+      }
+      session.i++;
+      const nxt = session.queue[session.i];
+      session.stage = nxt && nxt.isNew ? "study" : "recall";
+    }
+
+    learnBodyEl.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-learn]");
+      if (!b || !session) return;
+      const a = b.dataset.learn;
+      if (a === "cover") session.stage = "recall";
+      else if (a === "reveal") session.stage = "revealed";
+      else if (a === "got" || a === "missed") gradeCard(session.queue[session.i], a === "got");
+      else if (a === "more") { learnExtra += 5; startSession(); return; }
+      else if (a === "done") { closeLearn(); return; }
+      renderLearn();
+    });
+
+    function openLearn() {
+      const L = learnState();
+      learnDeckEl.innerHTML = ["All", "Starred", ...categories.slice(3)].map((d) => {
+        const f = deckFrameworks(d);
+        return `<option value="${esc(d)}">${esc(d)} · ${f.filter((x) => L[x.id]).length}/${f.length}</option>`;
+      }).join("");
+      learnDeckEl.value = learnDeck;
+      learnExtra = 0;
+      lastFocusEl = document.activeElement;
+      learnBackdropEl.classList.add("open");
+      startSession();
+    }
+    function closeLearn() {
+      learnBackdropEl.classList.remove("open");
+      session = null;
+      updateLearnChip();
+      if (lastFocusEl && document.contains(lastFocusEl)) lastFocusEl.focus();
+    }
+    learnChipEl.addEventListener("click", openLearn);
+    document.getElementById("learn-close-btn").addEventListener("click", closeLearn);
+    learnBackdropEl.addEventListener("click", (e) => { if (e.target === learnBackdropEl) closeLearn(); });
+    learnDeckEl.addEventListener("change", () => { learnDeck = learnDeckEl.value; learnExtra = 0; startSession(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && learnBackdropEl.classList.contains("open")) closeLearn(); });
+    updateLearnChip();
 
     document.getElementById("subtitle").textContent = `${getAllFrameworks().length} playbooks with worksheets and notes for each project.`;
 
