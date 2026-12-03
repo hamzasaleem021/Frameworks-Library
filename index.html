@@ -950,6 +950,12 @@
     }
     @keyframes sheet-up { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
 
+    /* ===== Packs ===== */
+    .badge-consulting { --dot: #6aa6ff; }
+    .badge-founders { --dot: #7ddfa8; }
+    .cat-consulting { --cat: #6aa6ff; }
+    .cat-founders { --cat: #7ddfa8; }
+
     /* ===== Density pass ===== */
     .card { position: relative; }
     .card .fav-btn { position: absolute; top: 12px; right: 12px; }
@@ -988,7 +994,7 @@
         </svg>
         <div>
           <h1>Frameworks<span class="h1-extra"> Library</span></h1>
-          <p class="subtitle">40 playbooks with worksheets and notes for each project.</p>
+          <p class="subtitle" id="subtitle">Playbooks with worksheets and notes for each project.</p>
         </div>
       </div>
       <div class="topbar-actions">
@@ -1107,6 +1113,12 @@
           <option value="Growth">Improving activation, retention, or loops (Growth)</option>
           <option value="Strategy">Long-term moat, competition, or market entry (Strategy)</option>
           <option value="Finance">Pricing, unit economics, or budgeting (Finance)</option>
+          <option value="Founders|Pricing,LTV,CAC,Unit economics,Revenue,Funnel,Value,Services">Founder pricing, unit economics, or revenue model</option>
+          <option value="Founders|Market size,Valuation,Triangulation,Fundraising,Venture,Investors,Deals">Founder market sizing, valuation, or fundraising</option>
+          <option value="Founders|Risk,Decisions,Idea selection,Screening,Filter,Stress test,Simulation,Debt,Launch,Modelling">Founder risk, idea selection, or modelling</option>
+          <option value="Consulting|AI,Digital,Workflow,Innovation,Platforms">AI, digital, or innovation strategy (McKinsey, BCG)</option>
+          <option value="Consulting|Portfolio,Investment,Resource allocation,Capital,Budget,Benchmark,Planning,Strategy review">Portfolio and capital allocation (McKinsey, BCG)</option>
+          <option value="Consulting|Organisation,Alignment,People,Leadership,Change,Purpose,Operations">Organisation, people, or change (McKinsey, BCG)</option>
         </select>
       </div>
 
@@ -1151,6 +1163,8 @@
             <option value="Growth">Growth</option>
             <option value="Strategy">Strategy</option>
             <option value="Finance">Finance</option>
+            <option value="Consulting">Consulting</option>
+            <option value="Founders">Founders</option>
           </select>
         </div>
         <div class="form-group">
@@ -1489,521 +1503,111 @@
         pillars: "Starting ARR · Expansion ARR · Contraction · Churned ARR",
         whenToUse: "For SaaS and subscription businesses where seat expansion and upsells drive compounding revenue.",
         example: "With $100K starting ARR, $25K expansion, and $8K churn, NRR is 117%—you grow even without new logos."
-      },
-      {
-        "id": "mck-7s",
-        "name": "McKinsey 7-S Framework",
-        "category": "Strategy",
-        "tags": [
-          "McKinsey",
-          "Organisation",
-          "Alignment"
-        ],
-        "time": "45 min",
-        "related": [
-          "mck-ohi",
-          "mck-influence-model"
-        ],
-        "summary": "Check whether seven organisational elements pull in the same direction.",
-        "pillars": "Strategy · Structure · Systems · Shared values · Style · Staff · Skills",
-        "whenToUse": "When a strategy change, launch or reorganisation is stalling and you need to find the element that is out of line.",
-        "example": "A startup launches an enterprise tier but keeps a scrappy sales team and consumer-style pricing systems. 7-S shows the mismatch."
-      },
-      {
-        "id": "mck-nine-box",
-        "name": "GE-McKinsey Nine-Box Matrix",
-        "category": "Strategy",
-        "tags": [
-          "McKinsey",
-          "Portfolio",
-          "Investment"
-        ],
-        "time": "45 min",
-        "related": [
-          "bcg-growth-share",
-          "mck-three-horizons"
-        ],
-        "summary": "Plot business units by industry attractiveness and competitive strength to set an investment stance.",
-        "pillars": "Industry attractiveness · Competitive strength · Invest / grow · Selective · Harvest or divest",
-        "whenToUse": "When deciding where to put budget across several business lines or brands.",
-        "example": "An agency rates its social, video and SEO lines and finds SEO attractive but weak, so it invests selectively."
-      },
-      {
-        "id": "mck-ten-tests",
-        "name": "McKinsey Ten Timeless Tests of Strategy",
-        "category": "Strategy",
-        "tags": [
-          "McKinsey",
-          "Strategy review",
-          "Leadership"
-        ],
-        "time": "60 min",
-        "related": [
-          "mck-hockey-stick",
-          "mck-seven-step"
-        ],
-        "summary": "Ten questions to pressure-test a strategy, starting with: will it beat the market?",
-        "pillars": "Beat the market · Tests of insight and edge · Tests of resources and risk · Tests of commitment",
-        "whenToUse": "Before signing off a strategy or plan, in a leadership session.",
-        "example": "A brand plan fails the first test because it has no edge in its chosen segment, so the team narrows the segment."
-      },
-      {
-        "id": "mck-hockey-stick",
-        "name": "McKinsey Strategy Beyond the Hockey Stick",
-        "category": "Strategy",
-        "tags": [
-          "McKinsey",
-          "Planning",
-          "Resource allocation"
-        ],
-        "time": "45 min",
-        "related": [
-          "mck-ten-tests",
-          "mck-granularity"
-        ],
-        "summary": "Compare your growth plan with the base rate of similar companies, then reallocate resources to earn the lift.",
-        "pillars": "Base rates of peers · Honest size of the shift · Resource allocation · Social side of strategy",
-        "whenToUse": "When a forecast shows a sudden hockey-stick curve with no clear driver.",
-        "example": "A team projecting a hockey-stick revenue curve compares it to peers and moves budget to its few best segments."
-      },
-      {
-        "id": "mck-granularity",
-        "name": "McKinsey Granularity of Growth",
-        "category": "Strategy",
-        "tags": [
-          "McKinsey",
-          "Segmentation",
-          "Growth"
-        ],
-        "time": "45 min",
-        "related": [
-          "mck-hockey-stick",
-          "bcg-growth-share"
-        ],
-        "summary": "Growth depends on where you compete, in fine-grained segments, more than on overall share.",
-        "pillars": "Fine-grained segments · Cities and categories · Where to compete · Targeted bets",
-        "whenToUse": "When national or category averages hide where growth really is.",
-        "example": "A D2C brand finds its growth sits in two cities and one category, and concentrates spend there."
-      },
-      {
-        "id": "mck-influence-model",
-        "name": "McKinsey Influence Model",
-        "category": "Strategy",
-        "tags": [
-          "McKinsey",
-          "Change",
-          "People"
-        ],
-        "time": "30 min",
-        "related": [
-          "mck-7s",
-          "mck-ohi"
-        ],
-        "summary": "Four building blocks that make organisational change far more likely to stick.",
-        "pillars": "Role modelling · Understanding and conviction · Formal mechanisms · Talent and skills",
-        "whenToUse": "Before launching a change programme such as a new tool, process or culture shift.",
-        "example": "Rolling out a new CRM, a team adds leader demos, a why-story, updated KPIs and training."
-      },
-      {
-        "id": "mck-seven-step",
-        "name": "McKinsey Seven-Step Problem Solving",
-        "category": "Strategy",
-        "tags": [
-          "McKinsey",
-          "Problem solving",
-          "Analysis"
-        ],
-        "time": "60 min",
-        "related": [
-          "mck-ten-tests"
-        ],
-        "summary": "A structured path from a fuzzy problem to a clear, communicated answer.",
-        "pillars": "Define the problem · Break it down · Prioritise · Plan the work · Analyse · Synthesise · Communicate",
-        "whenToUse": "When facing an open-ended business problem and you need a repeatable approach.",
-        "example": "'Why did lead quality fall?' becomes an issue tree of channels, targeting and funnel stages; the biggest branch is tested first."
-      },
-      {
-        "id": "mck-ohi",
-        "name": "McKinsey Organizational Health Index",
-        "category": "Strategy",
-        "tags": [
-          "McKinsey",
-          "Organisation",
-          "Diagnostic"
-        ],
-        "time": "60 min",
-        "related": [
-          "mck-7s",
-          "mck-influence-model"
-        ],
-        "summary": "Diagnose organisational health and pick a few practices to improve.",
-        "pillars": "Health outcomes · Management practices · Survey and benchmark · Priority practices",
-        "whenToUse": "When performance lags and you suspect culture, direction or coordination, not just strategy.",
-        "example": "A marketing team scores low on direction and coordination and fixes its planning cadence."
-      },
-      {
-        "id": "mck-rewired",
-        "name": "McKinsey Rewired (Digital and AI Transformation)",
-        "category": "Strategy",
-        "tags": [
-          "McKinsey",
-          "Digital",
-          "AI"
-        ],
-        "time": "60 min",
-        "related": [
-          "bcg-dai",
-          "bcg-1020-70"
-        ],
-        "summary": "A playbook for becoming a digital and AI-led company.",
-        "pillars": "Talent · Operating model · Technology · Data · Adoption and scaling",
-        "whenToUse": "When scattered pilots are not turning into business impact.",
-        "example": "A company with scattered AI pilots appoints a product owner and builds a shared data platform."
-      },
-      {
-        "id": "mck-agentic-ai",
-        "name": "McKinsey Agentic AI Advantage",
-        "category": "Strategy",
-        "tags": [
-          "McKinsey",
-          "AI",
-          "Workflow"
-        ],
-        "time": "45 min",
-        "related": [
-          "mck-superagency",
-          "bcg-agentic-tensions"
-        ],
-        "summary": "Move past the gen AI paradox by redesigning workflows around AI agents.",
-        "pillars": "Gen AI paradox · High-value workflows · Agent redesign · Scale beyond pilots",
-        "whenToUse": "When AI use is wide but business impact is small.",
-        "example": "An agent handles campaign reporting end to end instead of a chatbot being bolted on."
-      },
-      {
-        "id": "mck-superagency",
-        "name": "McKinsey Superagency in the Workplace",
-        "category": "Strategy",
-        "tags": [
-          "McKinsey",
-          "AI",
-          "People"
-        ],
-        "time": "30 min",
-        "related": [
-          "mck-agentic-ai",
-          "mck-rewired"
-        ],
-        "summary": "Treat leadership and employee readiness, not technology, as the AI bottleneck.",
-        "pillars": "Employee readiness · Leadership alignment · Safe-use guidelines · Adoption investment",
-        "whenToUse": "When deciding whether to buy more AI tools or invest in adoption first.",
-        "example": "A firm trains staff and sets safe-use guidelines before buying more tools."
-      },
-      {
-        "id": "mck-net-zero",
-        "name": "McKinsey Net-Zero Transition (MGI)",
-        "category": "Strategy",
-        "tags": [
-          "McKinsey",
-          "Sustainability",
-          "Capital"
-        ],
-        "time": "45 min",
-        "related": [
-          "bcg-tsi"
-        ],
-        "summary": "Size the capital shift of the net-zero transition and see which sectors face the biggest change.",
-        "pillars": "Capital reallocation · Sector exposure · Six characteristics of the transition",
-        "whenToUse": "When assessing which customers or sectors are most exposed to the energy transition.",
-        "example": "A supplier maps which customers sit in sectors with the largest required investment."
-      },
-      {
-        "id": "bcg-experience-curve",
-        "name": "BCG Experience Curve",
-        "category": "Strategy",
-        "tags": [
-          "BCG",
-          "Cost",
-          "Pricing"
-        ],
-        "time": "30 min",
-        "related": [
-          "bcg-growth-share",
-          "bcg-tbc"
-        ],
-        "summary": "Unit costs fall by a predictable share each time cumulative volume doubles.",
-        "pillars": "Cumulative volume · Unit cost · Share gain · Demand-shaping experience",
-        "whenToUse": "When pricing a launch or deciding whether to buy share early.",
-        "example": "A D2C skincare brand sees cost per order fall as volume grows and prices a launch range below smaller rivals."
-      },
-      {
-        "id": "bcg-growth-share",
-        "name": "BCG Growth-Share Matrix",
-        "category": "Strategy",
-        "tags": [
-          "BCG",
-          "Portfolio",
-          "Budget"
-        ],
-        "time": "30 min",
-        "related": [
-          "mck-nine-box",
-          "bcg-experience-curve"
-        ],
-        "summary": "A 2x2 of market growth and relative share that sorts a portfolio into four types.",
-        "pillars": "Stars · Cash cows · Question marks · Dogs",
-        "whenToUse": "When allocating budget across brands, products or SKUs.",
-        "example": "A beverage company funds an energy-drink line (question mark) from its mature cola (cash cow) and delists a declining juice SKU (dog)."
-      },
-      {
-        "id": "bcg-advantage-matrix",
-        "name": "BCG Advantage Matrix",
-        "category": "Strategy",
-        "tags": [
-          "BCG",
-          "Industry analysis",
-          "Positioning"
-        ],
-        "time": "30 min",
-        "related": [
-          "bcg-growth-share",
-          "bcg-strategy-palette"
-        ],
-        "summary": "Classify your industry by size of advantage and number of ways to win, then choose the play.",
-        "pillars": "Volume · Specialized · Fragmented · Stalemate",
-        "whenToUse": "Before choosing between cost leadership, premium niche or local play.",
-        "example": "A cosmetics marketer sits in a specialized industry, so budget goes to brand and premium positioning, not price."
-      },
-      {
-        "id": "bcg-tbc",
-        "name": "BCG Time-Based Competition",
-        "category": "Strategy",
-        "tags": [
-          "BCG",
-          "Speed",
-          "Operations"
-        ],
-        "time": "45 min",
-        "related": [
-          "bcg-experience-curve",
-          "bcg-adaptive-advantage"
-        ],
-        "summary": "Treat time as a source of advantage by shortening cycles from idea to launch.",
-        "pillars": "Cycle time · Waits and delays · Variety and quality · Adaptiveness",
-        "whenToUse": "When competitors launch faster than you do.",
-        "example": "Honda introduced 113 new models in the time Yamaha created 37."
-      },
-      {
-        "id": "bcg-deconstruction",
-        "name": "BCG Deconstruction of Value Chains",
-        "category": "Strategy",
-        "tags": [
-          "BCG",
-          "Value chain",
-          "Platforms"
-        ],
-        "time": "45 min",
-        "related": [
-          "bcg-bmi"
-        ],
-        "summary": "When information gets cheap, integrated chains split into layers that specialists attack one at a time.",
-        "pillars": "Layers of the chain · Orchestrator · Layer player · Navigator",
-        "whenToUse": "When a platform or marketplace threatens to sit between you and your customers.",
-        "example": "Amazon separated information flows from physical flows to challenge bookselling."
-      },
-      {
-        "id": "bcg-bmi",
-        "name": "BCG Business Model Innovation",
-        "category": "Strategy",
-        "tags": [
-          "BCG",
-          "Business model",
-          "Innovation"
-        ],
-        "time": "60 min",
-        "related": [
-          "bcg-deconstruction",
-          "mck-three-horizons"
-        ],
-        "summary": "Change the value proposition and the operating model together, as one connected set.",
-        "pillars": "Value proposition · Operating model · Reinventor · Adapter · Maverick · Adventurer",
-        "whenToUse": "When the core model is declining and a product tweak will not fix it.",
-        "example": "BCG helped a Southeast Asian bank build a new model that delivered superior results at half the cost."
-      },
-      {
-        "id": "bcg-adaptive-advantage",
-        "name": "BCG Adaptive Advantage",
-        "category": "Strategy",
-        "tags": [
-          "BCG",
-          "Uncertainty",
-          "Learning"
-        ],
-        "time": "45 min",
-        "related": [
-          "bcg-strategy-palette",
-          "bcg-tbc"
-        ],
-        "summary": "In unstable markets, win by learning faster than rivals.",
-        "pillars": "Reading and acting on signals · Experimentation · Managing multicompany systems · Mobilizing",
-        "whenToUse": "When your market is too unpredictable for long-range plans.",
-        "example": "P&G tests ideas in virtual stores and online communities."
-      },
-      {
-        "id": "bcg-strategy-palette",
-        "name": "BCG Strategy Palette",
-        "category": "Strategy",
-        "tags": [
-          "BCG",
-          "Strategy style",
-          "Uncertainty"
-        ],
-        "time": "45 min",
-        "related": [
-          "bcg-adaptive-advantage",
-          "bcg-advantage-matrix"
-        ],
-        "summary": "Pick a strategy style from how predictable and how malleable your environment is.",
-        "pillars": "Classical: Be Big · Adaptive: Be Fast · Visionary: Be First · Shaping: Be the Orchestrator · Renewal: Be Viable",
-        "whenToUse": "When different businesses or markets need different planning styles.",
-        "example": "Zara is adaptive through its flexible supply chain; Facebook shaped its industry by opening its platform to developers in 2007."
-      },
-      {
-        "id": "bcg-tsi",
-        "name": "BCG Total Societal Impact",
-        "category": "Strategy",
-        "tags": [
-          "BCG",
-          "ESG",
-          "Purpose"
-        ],
-        "time": "45 min",
-        "related": [
-          "mck-net-zero"
-        ],
-        "summary": "Measure the total benefit to society from your products, operations and capabilities.",
-        "pillars": "Core business impact · Industry-relevant ESG topics · Measurement · Reporting",
-        "whenToUse": "When building purpose or ESG-led positioning that goes beyond CSR.",
-        "example": "In banking, tracking lending in underserved markets is suggested as a societal measure."
-      },
-      {
-        "id": "bcg-dai",
-        "name": "BCG Digital Acceleration Index",
-        "category": "Strategy",
-        "tags": [
-          "BCG",
-          "Digital",
-          "Benchmark"
-        ],
-        "time": "60 min",
-        "related": [
-          "mck-rewired",
-          "bcg-build-for-future"
-        ],
-        "summary": "Benchmark digital maturity on a 0 to 100 score across 36 categories.",
-        "pillars": "Tech, data and human capabilities · AI at the core · Platform governance · Human-tech augmentation",
-        "whenToUse": "When you need to find the weakest digital building block versus peers.",
-        "example": "A marketing function benchmarks its martech stack and finds data capture is its weakest category."
-      },
-      {
-        "id": "bcg-1020-70",
-        "name": "BCG 10-20-70 Principle for AI",
-        "category": "Strategy",
-        "tags": [
-          "BCG",
-          "AI",
-          "Change"
-        ],
-        "time": "20 min",
-        "related": [
-          "bcg-deploy-reshape-invent",
-          "mck-rewired"
-        ],
-        "summary": "Spend AI effort 10% on algorithms, 20% on technology and data, and 70% on people and processes.",
-        "pillars": "10% algorithms · 20% technology and data · 70% people and processes",
-        "whenToUse": "When an AI plan puts most of its budget into tools and models.",
-        "example": "A marketing team buying a GenAI content tool spends most effort on new briefing workflows and writer training."
-      },
-      {
-        "id": "bcg-deploy-reshape-invent",
-        "name": "BCG Deploy · Reshape · Invent",
-        "category": "Strategy",
-        "tags": [
-          "BCG",
-          "AI",
-          "Value plays"
-        ],
-        "time": "30 min",
-        "related": [
-          "bcg-1020-70",
-          "bcg-build-for-future"
-        ],
-        "summary": "Sort AI ideas into three value plays.",
-        "pillars": "Deploy: quick productivity gains · Reshape: redesign critical functions · Invent: new revenue streams",
-        "whenToUse": "When prioritising an AI use-case backlog.",
-        "example": "In marketing, GenAI can cut content cycles from six to ten months down to one or two."
-      },
-      {
-        "id": "bcg-build-for-future",
-        "name": "BCG Build for the Future (AI)",
-        "category": "Strategy",
-        "tags": [
-          "BCG",
-          "AI",
-          "Benchmark"
-        ],
-        "time": "45 min",
-        "related": [
-          "bcg-deploy-reshape-invent",
-          "bcg-dai"
-        ],
-        "summary": "A five-part playbook for becoming future-built for AI.",
-        "pillars": "Lead from the top · Rank initiatives by value · AI-first operating model · Talent and upskilling · Tech and data foundation",
-        "whenToUse": "When assessing how mature your AI capability is against leaders.",
-        "example": "BCG's 2025 benchmark found only 5% of companies are future-built for AI."
-      },
-      {
-        "id": "bcg-ceo-ai-agenda",
-        "name": "BCG CEO AI Agenda (AI Radar 2026)",
-        "category": "Strategy",
-        "tags": [
-          "BCG",
-          "AI",
-          "Leadership"
-        ],
-        "time": "20 min",
-        "related": [
-          "bcg-build-for-future",
-          "mck-superagency"
-        ],
-        "summary": "Place leadership as a Follower, Pragmatist or Trailblazer on AI, then follow the agenda.",
-        "pillars": "Followers · Pragmatists · Trailblazers · End-to-end agentic workflows · Track ROI",
-        "whenToUse": "When making the case for agent budgets to leadership.",
-        "example": "A CMO checks whether the AI budget funds end-to-end agent workflows or only isolated pilots."
-      },
-      {
-        "id": "bcg-agentic-tensions",
-        "name": "Agentic Enterprise Four Tensions (MIT SMR and BCG)",
-        "category": "Strategy",
-        "tags": [
-          "BCG",
-          "AI",
-          "Governance"
-        ],
-        "time": "30 min",
-        "related": [
-          "mck-agentic-ai",
-          "bcg-ceo-ai-agenda"
-        ],
-        "summary": "Manage four organisational tensions that agentic AI creates. Partly confirmed; one tension's wording is unverified.",
-        "pillars": "Scalability vs adaptability · Experience vs expediency · Supervision vs autonomy · Retrofitting vs reimagining",
-        "whenToUse": "When deciding how much autonomy to give an AI agent.",
-        "example": "A campaign-ops agent starts under close supervision on a retrofitted workflow, then gets more autonomy once tracked."
       }
     ];
 
+    // Packs: McKinsey and BCG (28), Founder Puzzles (29)
+    const packFrameworks = [{"id":"mck-7s","name":"McKinsey 7-S Framework","category":"Consulting","tags":["McKinsey","Organisation","Alignment","Scaling"],"time":"45 min","related":["mck-ohi","mck-influence-model"],"summary":"Check whether seven organisational elements pull in the same direction.","pillars":"Strategy · Structure · Systems · Shared values · Style · Staff · Skills","whenToUse":"When a strategy change, launch or reorganisation is stalling and you need to find the element that is out of line.","example":"A startup launches an enterprise tier but keeps a scrappy sales team and consumer-style pricing systems. 7-S shows the mismatch."},{"id":"mck-three-horizons","name":"McKinsey Three Horizons of Growth","category":"Consulting","tags":["McKinsey","Portfolio","Innovation","Scaling"],"time":"45 min","related":["mck-nine-box","bcg-deploy-reshape-invent"],"summary":"Manage today's core, emerging businesses and future options at the same time.","pillars":"H1: defend and extend the core · H2: build emerging businesses · H3: seed future options","whenToUse":"When annual planning risks starving new bets to hit this year's numbers.","example":"A SaaS firm treats its main product as H1, an analytics add-on as H2 and an AI-agent experiment as H3."},{"id":"mck-nine-box","name":"GE-McKinsey Nine-Box Matrix","category":"Consulting","tags":["McKinsey","Portfolio","Investment","Scaling"],"time":"45 min","related":["bcg-growth-share","mck-three-horizons"],"summary":"Plot business units by industry attractiveness and competitive strength to set an investment stance.","pillars":"Industry attractiveness · Competitive strength · Invest / grow · Selective · Harvest or divest","whenToUse":"When deciding where to put budget across several business lines or brands.","example":"An agency rates its social, video and SEO lines and finds SEO attractive but weak, so it invests selectively."},{"id":"mck-ten-tests","name":"McKinsey Ten Timeless Tests of Strategy","category":"Consulting","tags":["McKinsey","Strategy review","Leadership","Scaling"],"time":"60 min","related":["mck-hockey-stick","mck-seven-step"],"summary":"Ten questions to pressure-test a strategy, starting with: will it beat the market?","pillars":"Beat the market · Tests of insight and edge · Tests of resources and risk · Tests of commitment","whenToUse":"Before signing off a strategy or plan, in a leadership session.","example":"A brand plan fails the first test because it has no edge in its chosen segment, so the team narrows the segment."},{"id":"mck-hockey-stick","name":"McKinsey Strategy Beyond the Hockey Stick","category":"Consulting","tags":["McKinsey","Planning","Resource allocation","Scaling"],"time":"45 min","related":["mck-ten-tests","mck-granularity"],"summary":"Compare your growth plan with the base rate of similar companies, then reallocate resources to earn the lift.","pillars":"Base rates of peers · Honest size of the shift · Resource allocation · Social side of strategy","whenToUse":"When a forecast shows a sudden hockey-stick curve with no clear driver.","example":"A team projecting a hockey-stick revenue curve compares it to peers and moves budget to its few best segments."},{"id":"mck-granularity","name":"McKinsey Granularity of Growth","category":"Consulting","tags":["McKinsey","Segmentation","Growth","Scaling"],"time":"45 min","related":["mck-hockey-stick","bcg-growth-share"],"summary":"Growth depends on where you compete, in fine-grained segments, more than on overall share.","pillars":"Fine-grained segments · Cities and categories · Where to compete · Targeted bets","whenToUse":"When national or category averages hide where growth really is.","example":"A D2C brand finds its growth sits in two cities and one category, and concentrates spend there."},{"id":"mck-influence-model","name":"McKinsey Influence Model","category":"Consulting","tags":["McKinsey","Change","People","Scaling"],"time":"30 min","related":["mck-7s","mck-ohi"],"summary":"Four building blocks that make organisational change far more likely to stick.","pillars":"Role modelling · Understanding and conviction · Formal mechanisms · Talent and skills","whenToUse":"Before launching a change programme such as a new tool, process or culture shift.","example":"Rolling out a new CRM, a team adds leader demos, a why-story, updated KPIs and training."},{"id":"mck-seven-step","name":"McKinsey Seven-Step Problem Solving","category":"Consulting","tags":["McKinsey","Problem solving","Analysis","Scaling"],"time":"60 min","related":["mck-ten-tests"],"summary":"A structured path from a fuzzy problem to a clear, communicated answer.","pillars":"Define the problem · Break it down · Prioritise · Plan the work · Analyse · Synthesise · Communicate","whenToUse":"When facing an open-ended business problem and you need a repeatable approach.","example":"'Why did lead quality fall?' becomes an issue tree of channels, targeting and funnel stages; the biggest branch is tested first."},{"id":"mck-ohi","name":"McKinsey Organizational Health Index","category":"Consulting","tags":["McKinsey","Organisation","Diagnostic","Scaling"],"time":"60 min","related":["mck-7s","mck-influence-model"],"summary":"Diagnose organisational health and pick a few practices to improve.","pillars":"Health outcomes · Management practices · Survey and benchmark · Priority practices","whenToUse":"When performance lags and you suspect culture, direction or coordination, not just strategy.","example":"A marketing team scores low on direction and coordination and fixes its planning cadence."},{"id":"mck-rewired","name":"McKinsey Rewired (Digital and AI Transformation)","category":"Consulting","tags":["McKinsey","Digital","AI","Scaling"],"time":"60 min","related":["bcg-dai","bcg-1020-70"],"summary":"A playbook for becoming a digital and AI-led company.","pillars":"Talent · Operating model · Technology · Data · Adoption and scaling","whenToUse":"When scattered pilots are not turning into business impact.","example":"A company with scattered AI pilots appoints a product owner and builds a shared data platform."},{"id":"mck-agentic-ai","name":"McKinsey Agentic AI Advantage","category":"Consulting","tags":["McKinsey","AI","Workflow","Scaling"],"time":"45 min","related":["mck-superagency","bcg-agentic-tensions"],"summary":"Move past the gen AI paradox by redesigning workflows around AI agents.","pillars":"Gen AI paradox · High-value workflows · Agent redesign · Scale beyond pilots","whenToUse":"When AI use is wide but business impact is small.","example":"An agent handles campaign reporting end to end instead of a chatbot being bolted on."},{"id":"mck-superagency","name":"McKinsey Superagency in the Workplace","category":"Consulting","tags":["McKinsey","AI","People","Scaling"],"time":"30 min","related":["mck-agentic-ai","mck-rewired"],"summary":"Treat leadership and employee readiness, not technology, as the AI bottleneck.","pillars":"Employee readiness · Leadership alignment · Safe-use guidelines · Adoption investment","whenToUse":"When deciding whether to buy more AI tools or invest in adoption first.","example":"A firm trains staff and sets safe-use guidelines before buying more tools."},{"id":"mck-net-zero","name":"McKinsey Net-Zero Transition (MGI)","category":"Consulting","tags":["McKinsey","Sustainability","Capital","Scaling"],"time":"45 min","related":["bcg-tsi"],"summary":"Size the capital shift of the net-zero transition and see which sectors face the biggest change.","pillars":"Capital reallocation · Sector exposure · Six characteristics of the transition","whenToUse":"When assessing which customers or sectors are most exposed to the energy transition.","example":"A supplier maps which customers sit in sectors with the largest required investment."},{"id":"bcg-experience-curve","name":"BCG Experience Curve","category":"Consulting","tags":["BCG","Cost","Pricing","Scaling"],"time":"30 min","related":["bcg-growth-share","bcg-tbc"],"summary":"Unit costs fall by a predictable share each time cumulative volume doubles.","pillars":"Cumulative volume · Unit cost · Share gain · Demand-shaping experience","whenToUse":"When pricing a launch or deciding whether to buy share early.","example":"A D2C skincare brand sees cost per order fall as volume grows and prices a launch range below smaller rivals.","calc":"curve"},{"id":"bcg-growth-share","name":"BCG Growth-Share Matrix","category":"Consulting","tags":["BCG","Portfolio","Budget","Scaling"],"time":"30 min","related":["mck-nine-box","bcg-experience-curve"],"summary":"A 2x2 of market growth and relative share that sorts a portfolio into four types.","pillars":"Stars · Cash cows · Question marks · Dogs","whenToUse":"When allocating budget across brands, products or SKUs.","example":"A beverage company funds an energy-drink line (question mark) from its mature cola (cash cow) and delists a declining juice SKU (dog)."},{"id":"bcg-advantage-matrix","name":"BCG Advantage Matrix","category":"Consulting","tags":["BCG","Industry analysis","Positioning","Scaling"],"time":"30 min","related":["bcg-growth-share","bcg-strategy-palette"],"summary":"Classify your industry by size of advantage and number of ways to win, then choose the play.","pillars":"Volume · Specialized · Fragmented · Stalemate","whenToUse":"Before choosing between cost leadership, premium niche or local play.","example":"A cosmetics marketer sits in a specialized industry, so budget goes to brand and premium positioning, not price."},{"id":"bcg-tbc","name":"BCG Time-Based Competition","category":"Consulting","tags":["BCG","Speed","Operations","Scaling"],"time":"45 min","related":["bcg-experience-curve","bcg-adaptive-advantage"],"summary":"Treat time as a source of advantage by shortening cycles from idea to launch.","pillars":"Cycle time · Waits and delays · Variety and quality · Adaptiveness","whenToUse":"When competitors launch faster than you do.","example":"Honda introduced 113 new models in the time Yamaha created 37."},{"id":"bcg-deconstruction","name":"BCG Deconstruction of Value Chains","category":"Consulting","tags":["BCG","Value chain","Platforms","Scaling"],"time":"45 min","related":["bcg-bmi"],"summary":"When information gets cheap, integrated chains split into layers that specialists attack one at a time.","pillars":"Layers of the chain · Orchestrator · Layer player · Navigator","whenToUse":"When a platform or marketplace threatens to sit between you and your customers.","example":"Amazon separated information flows from physical flows to challenge bookselling."},{"id":"bcg-bmi","name":"BCG Business Model Innovation","category":"Consulting","tags":["BCG","Business model","Innovation","Scaling"],"time":"60 min","related":["bcg-deconstruction","mck-three-horizons"],"summary":"Change the value proposition and the operating model together, as one connected set.","pillars":"Value proposition · Operating model · Reinventor · Adapter · Maverick · Adventurer","whenToUse":"When the core model is declining and a product tweak will not fix it.","example":"BCG helped a Southeast Asian bank build a new model that delivered superior results at half the cost."},{"id":"bcg-adaptive-advantage","name":"BCG Adaptive Advantage","category":"Consulting","tags":["BCG","Uncertainty","Learning","Scaling"],"time":"45 min","related":["bcg-strategy-palette","bcg-tbc"],"summary":"In unstable markets, win by learning faster than rivals.","pillars":"Reading and acting on signals · Experimentation · Managing multicompany systems · Mobilizing","whenToUse":"When your market is too unpredictable for long-range plans.","example":"P&G tests ideas in virtual stores and online communities."},{"id":"bcg-strategy-palette","name":"BCG Strategy Palette","category":"Consulting","tags":["BCG","Strategy style","Uncertainty","Scaling"],"time":"45 min","related":["bcg-adaptive-advantage","bcg-advantage-matrix"],"summary":"Pick a strategy style from how predictable and how malleable your environment is.","pillars":"Classical: Be Big · Adaptive: Be Fast · Visionary: Be First · Shaping: Be the Orchestrator · Renewal: Be Viable","whenToUse":"When different businesses or markets need different planning styles.","example":"Zara is adaptive through its flexible supply chain; Facebook shaped its industry by opening its platform to developers in 2007."},{"id":"bcg-tsi","name":"BCG Total Societal Impact","category":"Consulting","tags":["BCG","ESG","Purpose","Scaling"],"time":"45 min","related":["mck-net-zero"],"summary":"Measure the total benefit to society from your products, operations and capabilities.","pillars":"Core business impact · Industry-relevant ESG topics · Measurement · Reporting","whenToUse":"When building purpose or ESG-led positioning that goes beyond CSR.","example":"In banking, tracking lending in underserved markets is suggested as a societal measure."},{"id":"bcg-dai","name":"BCG Digital Acceleration Index","category":"Consulting","tags":["BCG","Digital","Benchmark","Scaling"],"time":"60 min","related":["mck-rewired","bcg-build-for-future"],"summary":"Benchmark digital maturity on a 0 to 100 score across 36 categories.","pillars":"Tech, data and human capabilities · AI at the core · Platform governance · Human-tech augmentation","whenToUse":"When you need to find the weakest digital building block versus peers.","example":"A marketing function benchmarks its martech stack and finds data capture is its weakest category."},{"id":"bcg-1020-70","name":"BCG 10-20-70 Principle for AI","category":"Consulting","tags":["BCG","AI","Change","Scaling"],"time":"20 min","related":["bcg-deploy-reshape-invent","mck-rewired"],"summary":"Spend AI effort 10% on algorithms, 20% on technology and data, and 70% on people and processes.","pillars":"10% algorithms · 20% technology and data · 70% people and processes","whenToUse":"When an AI plan puts most of its budget into tools and models.","example":"A marketing team buying a GenAI content tool spends most effort on new briefing workflows and writer training."},{"id":"bcg-deploy-reshape-invent","name":"BCG Deploy · Reshape · Invent","category":"Consulting","tags":["BCG","AI","Value plays","Scaling"],"time":"30 min","related":["bcg-1020-70","bcg-build-for-future"],"summary":"Sort AI ideas into three value plays.","pillars":"Deploy: quick productivity gains · Reshape: redesign critical functions · Invent: new revenue streams","whenToUse":"When prioritising an AI use-case backlog.","example":"In marketing, GenAI can cut content cycles from six to ten months down to one or two."},{"id":"bcg-build-for-future","name":"BCG Build for the Future (AI)","category":"Consulting","tags":["BCG","AI","Benchmark","Scaling"],"time":"45 min","related":["bcg-deploy-reshape-invent","bcg-dai"],"summary":"A five-part playbook for becoming future-built for AI.","pillars":"Lead from the top · Rank initiatives by value · AI-first operating model · Talent and upskilling · Tech and data foundation","whenToUse":"When assessing how mature your AI capability is against leaders.","example":"BCG's 2025 benchmark found only 5% of companies are future-built for AI."},{"id":"bcg-ceo-ai-agenda","name":"BCG CEO AI Agenda (AI Radar 2026)","category":"Consulting","tags":["BCG","AI","Leadership","Scaling"],"time":"20 min","related":["bcg-build-for-future","mck-superagency"],"summary":"Place leadership as a Follower, Pragmatist or Trailblazer on AI, then follow the agenda.","pillars":"Followers · Pragmatists · Trailblazers · End-to-end agentic workflows · Track ROI","whenToUse":"When making the case for agent budgets to leadership.","example":"A CMO checks whether the AI budget funds end-to-end agent workflows or only isolated pilots."},{"id":"bcg-agentic-tensions","name":"Agentic Enterprise Four Tensions (MIT SMR and BCG)","category":"Consulting","tags":["BCG","AI","Governance","Scaling"],"time":"30 min","related":["mck-agentic-ai","bcg-ceo-ai-agenda"],"summary":"Manage four organisational tensions that agentic AI creates. Partly confirmed; one tension's wording is unverified.","pillars":"Scalability vs adaptability · Experience vs expediency · Supervision vs autonomy · Retrofitting vs reimagining","whenToUse":"When deciding how much autonomy to give an AI agent.","example":"A campaign-ops agent starts under close supervision on a retrofitted workflow, then gets more autonomy once tracked."},{"id":"fp-question-first","name":"Founder Puzzles: Question-First Modelling","category":"Founders","tags":["Founder Puzzles","Modelling","Founders","Early-Stage"],"time":"20 min","related":["fp-model-for-founders","fp-seven-finance-lessons"],"summary":"Before building any model, decide who it is for and which single question it must answer.","pillars":"Who is the model for · What story and action · How complex and how much time · The one thing to get right · What would break it","whenToUse":"Before opening a spreadsheet for a plan, pitch or decision.","example":"A founder asks what one number she cannot afford to get wrong, builds a five-line model for it and skips a 40-tab forecast."},{"id":"fp-seven-finance-lessons","name":"Seven Lessons from Finance for Founders","category":"Founders","tags":["Founder Puzzles","Finance","Decisions","Early-Stage"],"time":"30 min","related":["fp-question-first","fp-kelly"],"summary":"Core finance ideas that sharpen everyday founder decisions.","pillars":"Opportunity cost and trade-offs · Sunk cost: look forward · Relative value · Optionality · Networks built before needed · Fixed cost is not evil · Marginal cost of software","whenToUse":"When deciding whether to keep funding a feature, channel or project.","example":"A team stops pouring budget into a failing channel because past spend is sunk and the same money has a better use."},{"id":"fp-model-for-founders","name":"Model for Founders, Not Investors","category":"Founders","tags":["Founder Puzzles","Revenue","Funnel","Early-Stage"],"time":"30 min","related":["fp-revenue-funnel","fp-unit-economics"],"summary":"Build simple revenue models that help you run the business, not just impress investors.","pillars":"Test strategic choices · Keep it simple · Quick answers · Use real current data","whenToUse":"When you need fast answers on what a traffic or pricing change will do to sales.","example":"A five-line model shows whether doubling traffic or lifting conversion adds more orders."},{"id":"fp-revenue-funnel","name":"Revenue Funnel Model (Impressions to Gross Sales)","category":"Founders","tags":["Founder Puzzles","Revenue","Ecommerce","Funnel","Early-Stage"],"time":"30 min","related":["fp-model-for-founders","fp-unit-economics"],"summary":"Break online sales into steps, each with its own driver, and test each one.","pillars":"Impressions · Click-through rate · Clicks · Conversion rate · Orders · Ticket size · Gross sales","whenToUse":"When planning an online store or campaign and you need to find the weakest step.","example":"An online fashion store sees that a low conversion rate, not traffic, is holding back orders.","calc":"funnel"},{"id":"fp-unit-economics","name":"Unit Economics: Fix It Before You Scale It","category":"Founders","tags":["Founder Puzzles","Unit economics","CAC","LTV","Early-Stage"],"time":"45 min","related":["fp-revenue-funnel","fp-pricing-basics","fp-scale-multiples"],"summary":"Check what it costs to serve and to win one customer before spending to grow.","pillars":"Contribution margin · Breakeven point · Customer acquisition cost · Customer lifetime value · LTV against CAC","whenToUse":"Before raising or spending heavily on growth.","example":"If an order earns less than it costs to win the customer, scaling only multiplies the loss.","calc":"unit"},{"id":"fp-pricing-basics","name":"Three Ways to Price: Value, Cost-Plus, Paying Capacity","category":"Founders","tags":["Founder Puzzles","Pricing","Early-Stage"],"time":"30 min","related":["fp-value-pricing","fp-unit-economics"],"summary":"Choose between pricing on value delivered, on cost, or on what the customer can pay.","pillars":"Value-based · Cost-plus · Paying capacity · True cost of delivery","whenToUse":"When setting a first price or when competitors are pushing yours down.","example":"A founder learns that in a crowded market pricing slides toward cost-plus, so she differentiates to protect value pricing."},{"id":"fp-value-pricing","name":"Value-Based Pricing","category":"Founders","tags":["Founder Puzzles","Pricing","Value","Early-Stage"],"time":"30 min","related":["fp-pricing-basics","fp-rule-of-threes"],"summary":"Quantify the value you create for the customer and charge a share of it.","pillars":"Measure value delivered · Charge a share · Not cost-plus · Show the customer the maths","whenToUse":"When your product saves or earns the customer far more than it costs to make.","example":"A risk-software seller prices on the losses its tool avoids rather than on development hours."},{"id":"fp-rule-of-threes","name":"Rules of Threes for Service Pricing","category":"Founders","tags":["Founder Puzzles","Pricing","Services","Early-Stage"],"time":"20 min","related":["fp-value-pricing","fp-products-vs-services"],"summary":"Bill at three times cost so a third covers pay, a third overhead and a third profit; also pad estimates.","pillars":"One-third salaries · One-third overhead · One-third profit · Triple fixed-bid estimates","whenToUse":"When quoting custom consulting or agency work.","example":"An agency with a 20-day project at a given monthly cost quotes three times that cost to protect its margin."},{"id":"fp-market-sizing-framework","name":"Market Sizing Framework","category":"Founders","tags":["Founder Puzzles","Market size","Research","Early-Stage"],"time":"60 min","related":["fp-seven-deadly-sins","fp-two-paths"],"summary":"A repeatable path to a market size range rather than one number.","pillars":"Start with a worldview · Find credible data · Validate assumptions · Generate a range · Calibrate against benchmarks","whenToUse":"When you must estimate a market for a pitch, launch or investment case.","example":"An e-commerce estimate starts from card payment data, adds cash-on-delivery from calls to logistics contacts, and gives a range."},{"id":"fp-two-paths","name":"Two Paths to a Number","category":"Founders","tags":["Founder Puzzles","Market size","Triangulation","Early-Stage"],"time":"30 min","related":["fp-market-sizing-framework","fp-seven-deadly-sins"],"summary":"Estimate a market two different ways and use each to check the other.","pillars":"Top-down path · Bottom-up path · Compare and reconcile","whenToUse":"When one estimate feels too easy to trust.","example":"A produce market is sized once from household spend and once from supply volumes, and the gap is investigated.","calc":"paths"},{"id":"fp-seven-deadly-sins","name":"Seven Deadly Sins of Market Sizing","category":"Founders","tags":["Founder Puzzles","Market size","Pitfalls","Early-Stage"],"time":"45 min","related":["fp-market-sizing-framework","fp-two-paths"],"summary":"Seven common mistakes founders make when estimating market size.","pillars":"Default industry reports · Markets and relevance · Who is the customer · Getting the maths right · Big markets because they exist · Growth complications · Ignoring competition","whenToUse":"As a checklist before you put a market size in a deck.","example":"A founder quoting a global market report is pushed to rebuild the number from real customers and spend."},{"id":"fp-products-vs-services","name":"Products versus Services","category":"Founders","tags":["Founder Puzzles","Business model","Services","Early-Stage"],"time":"30 min","related":["fp-rule-of-threes","fp-scale-multiples"],"summary":"Services self-finance faster; products are harder but create more lasting advantage.","pillars":"Specialise first, then scale · Services as funding · Product talent and mindset · Difficult switch from service to product","whenToUse":"When choosing between a service-first or product-first start.","example":"A team funds its product through consulting but plans the switch early because the two cultures differ."},{"id":"fp-valuation-primer","name":"Startup Valuation Primer","category":"Founders","tags":["Founder Puzzles","Valuation","Fundraising","Scaling"],"time":"45 min","related":["fp-price-vs-value","fp-want-price-tests"],"summary":"Four ways to get a valuation range, then pick a number you can defend.","pillars":"Discounted cash flow · Revenue or earnings multiples · Milestone multiples · Adjustments for dilution","whenToUse":"Before a fundraising conversation with investors.","example":"A founder combines a DCF, a multiple and milestone benchmarks into a range and not one price."},{"id":"fp-price-vs-value","name":"Price versus Value and the Value Engine","category":"Founders","tags":["Founder Puzzles","Valuation","Value","Early-Stage"],"time":"30 min","related":["fp-valuation-primer","fp-want-price-tests"],"summary":"Price swings with emotion; value comes from the gap between money in and out and how fast it grows.","pillars":"Price versus value · Cash in minus cash out · Rate of growth of the gap · Gravity pulls price to value","whenToUse":"When a valuation feels either inflated or too low.","example":"In a hot market, prices float above value, but gravity pulls them back."},{"id":"fp-want-price-tests","name":"The Want Test and the Price Test","category":"Founders","tags":["Founder Puzzles","Valuation","Deals","Early-Stage"],"time":"20 min","related":["fp-price-vs-value","fp-valuation-primer"],"summary":"Buyers ask two questions: do I want this, and is the price right?","pillars":"Want test: desirability · Price test: fair price · Reduce information gaps","whenToUse":"When preparing to sell a stake or company and you need buyers to say yes.","example":"A seller builds desire with proof of traction before talking price."},{"id":"fp-gating-risk","name":"Gating and Staging Risk","category":"Founders","tags":["Founder Puzzles","Fundraising","Risk","Early-Stage"],"time":"30 min","related":["fp-valuation-primer","fp-scalability-desirability"],"summary":"Break the venture into stages so risk is cleared one gate at a time before more capital goes in.","pillars":"Staged milestones · Pre-seed to scaling · Capital released per gate","whenToUse":"When planning how much to raise and what to prove with it.","example":"A founder raises small, proves demand, and only then raises for scale."},{"id":"fp-scalability-desirability","name":"Scalability, Probability and Desirability Filters","category":"Founders","tags":["Founder Puzzles","Fundraising","Screening","Early-Stage"],"time":"30 min","related":["fp-gating-risk","fp-scale-multiples"],"summary":"Judge whether an idea can scale, how likely success is, and how much buyers will want it.","pillars":"Scalability · Probability of success · Desirability and want · Lead the conversation yourself","whenToUse":"When deciding if an idea deserves a full round.","example":"Manual order processing fails the scalability check; automated payment passes."},{"id":"fp-scale-multiples","name":"Scale Multiples","category":"Founders","tags":["Founder Puzzles","Idea selection","LTV","Filter","Scaling"],"time":"45 min","related":["fp-unit-economics","fp-scalability-desirability"],"summary":"Compare best-case customer value with current financial value to see how much an idea can grow.","pillars":"Customer value: LTV and obtainable share · Financial value: revenue multiple or stage benchmark · Scale multiple above one","whenToUse":"When choosing between several ideas.","example":"Eight ideas are scored and those at or below one are dropped."},{"id":"fp-selling-repeatedly","name":"Selling to the Same Customer Multiple Times","category":"Founders","tags":["Founder Puzzles","Retention","LTV","Scaling"],"time":"20 min","related":["fp-scale-multiples","fp-unit-economics"],"summary":"Raise LTV by increasing repeat purchases and purchase value.","pillars":"Retention · Purchase frequency · Higher purchase value","whenToUse":"When acquisition is costly and customers leave after one order.","example":"A subscription box beats a one-off kit because repeat sales lift LTV against CAC."},{"id":"fp-vc-math","name":"Venture Fund Returns Mathematics","category":"Founders","tags":["Founder Puzzles","Venture","Investors","Scaling"],"time":"30 min","related":["fp-valuation-primer","fp-follow-on-rounds"],"summary":"Understand how fund size, time horizon and returns shape what investors need from you.","pillars":"Fund size and return targets · 8 to 12 year horizon · What a GP earns · Investor mindset","whenToUse":"Before pitching venture investors.","example":"A founder sees why a small outcome cannot return a large fund.","calc":"vc"},{"id":"fp-follow-on-rounds","name":"Fundraising Lessons: Warm Intros, Follow-Ons, Runway","category":"Founders","tags":["Founder Puzzles","Fundraising","Founders","Scaling"],"time":"30 min","related":["fp-vc-math","fp-consensus-valuation"],"summary":"Practical lessons from raising capital repeatedly across market cycles.","pillars":"Warm introductions · Valuation is not the goal · Plan for follow-on rounds · Assume funding can dry up","whenToUse":"When planning a raise or runway.","example":"A founder prefers an investor with dry powder to a bigger name who will not follow on."},{"id":"fp-consensus-valuation","name":"Build Consensus on an Outlook, Not a Number","category":"Founders","tags":["Founder Puzzles","Fundraising","Valuation","Scaling"],"time":"30 min","related":["fp-valuation-primer","fp-follow-on-rounds"],"summary":"In a down market, agree an outlook with investors before arguing about price.","pillars":"Shared outlook · Scenarios · How much to ask · Consensus building","whenToUse":"When a round is stalling because of valuation.","example":"A founder walks investors through a shared outlook and the valuation follows."},{"id":"fp-kelly","name":"Kelly's Criterion: Bet Sizing","category":"Founders","tags":["Founder Puzzles","Risk","Decisions","Scaling"],"time":"20 min","related":["fp-seven-finance-lessons","fp-gating-risk"],"summary":"Size bets by your edge and odds so you grow without risking ruin.","pillars":"Edge · Probability of winning · f* = (bp - q) / b · Fractional Kelly","whenToUse":"When deciding how much of your capital or time to put into one bet.","example":"With a 20% edge at even odds, the criterion says to risk about 8% of capital.","calc":"kelly"},{"id":"fp-launch-lessons","name":"Launch Lessons Checklist","category":"Founders","tags":["Founder Puzzles","Launch","Marketing","Early-Stage"],"time":"30 min","related":["fp-revenue-funnel","fp-content-plays"],"summary":"Eight rules for launching a digital product, drawn from a book launch.","pillars":"Maximise exposure · Drip-feed exposure · Clear ask · Follow cycle to dollars · Budget time for traction · Fresh content · Content and distribution plan · Conferences for learning, not launch","whenToUse":"When planning a launch.","example":"A launch plan staggers posts over weeks and ends each with a clear call to action."},{"id":"fp-content-plays","name":"Pricing Models for Content Businesses","category":"Founders","tags":["Founder Puzzles","Content","Pricing","Early-Stage"],"time":"30 min","related":["fp-launch-lessons","fp-value-pricing"],"summary":"Ways content startups can charge and make money.","pillars":"Content plays · Pricing models · Audience first","whenToUse":"When monetising content, courses or a newsletter.","example":"A creator builds an audience first, then tests subscription versus one-off pricing."},{"id":"fp-dscr-reality-check","name":"Banker's Reality Check: DSCR and Shortfall Analysis","category":"Founders","tags":["Founder Puzzles","Finance","Debt","Stress test","Scaling"],"time":"45 min","related":["fp-model-power-moves","fp-stress-testing"],"summary":"Test a plan the way a lender would, using debt service coverage and shortfall events.","pillars":"Debt service coverage ratio · Shortfall analysis · Balance sheet balancing · Banker's view","whenToUse":"Before taking on debt or presenting numbers to a bank.","example":"Maya's Closet checks whether operating income covers interest and principal.","calc":"dscr"},{"id":"fp-stress-testing","name":"Stress Testing and Monte Carlo","category":"Founders","tags":["Founder Puzzles","Risk","Simulation","Scaling"],"time":"45 min","related":["fp-dscr-reality-check","fp-growth-lessons"],"summary":"Stress a model with downside cases and random simulations.","pillars":"Downside risk · Scaling up and down · Monte Carlo in Excel","whenToUse":"When a plan looks fine but you need to know how it fails.","example":"Simulate monthly sales to estimate the chance of a run of bad months."},{"id":"fp-model-power-moves","name":"Financial Modelling Power Moves","category":"Founders","tags":["Founder Puzzles","Modelling","Excel","Scaling"],"time":"30 min","related":["fp-dscr-reality-check","fp-stress-testing"],"summary":"Habits that make models reliable.","pillars":"No plug figure · Open, activity, close · Link statements · Automated cross-checks","whenToUse":"When a model's balance sheet will not balance.","example":"A modeller moves cash, debt and equity onto separate three-line schedules."},{"id":"fp-growth-lessons","name":"Six Lessons for Growth Assumptions","category":"Founders","tags":["Founder Puzzles","Growth","Modelling","Scaling"],"time":"30 min","related":["fp-stress-testing","fp-model-for-founders"],"summary":"Common mistakes when setting growth assumptions, and how to avoid them.","pillars":"Growth is never free · Step functions · Caps and floors · Consolidation · Monthly view · Absolute versus relative change","whenToUse":"When building a growth forecast.","example":"A forecast adds warehouse and support costs when volumes cross a threshold."}];
+    builtInFrameworks.push(...packFrameworks);
+
     const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const money = (n) => {
+      const a = Math.abs(n), s = n < 0 ? "-" : "";
+      if (a >= 1e9) return s + "$" + (a / 1e9).toFixed(1) + "B";
+      if (a >= 1e6) return s + "$" + (a / 1e6).toFixed(1) + "M";
+      if (a >= 1e4) return s + "$" + (a / 1e3).toFixed(0) + "K";
+      return s + "$" + Math.round(a).toLocaleString();
+    };
+    const calcDefs = {
+      unit: {
+        title: "Live unit economics calculator",
+        fields: [
+          { k: "p", l: "Price per order ($)", d: 50, min: 0 }, { k: "v", l: "Variable cost per order ($)", d: 20, min: 0 },
+          { k: "c", l: "Customer acquisition cost ($)", d: 30, min: 0 }, { k: "n", l: "Orders per customer (lifetime)", d: 3, min: 0, s: 0.5 }
+        ],
+        run: (x) => {
+          const cm = x.p - x.v;
+          if (cm <= 0) return { out: "n/a", note: "Each order loses money before acquisition. Fix price or cost first." };
+          const ltv = cm * x.n, ratio = x.c > 0 ? ltv / x.c : 0, back = x.c / cm;
+          const verdict = x.c <= 0 ? "" : ratio >= 3 ? "Healthy, room to scale" : ratio >= 1 ? "Thin, fix before scaling" : "Loses money on every customer";
+          return { out: ratio.toFixed(1) + "x", note: `LTV:CAC · LTV ${money(ltv)} · payback in ${back.toFixed(1)} orders · ${verdict}` };
+        }
+      },
+      kelly: {
+        title: "Live Kelly bet-size calculator",
+        fields: [
+          { k: "p", l: "Probability of winning (%)", d: 55, min: 0, max: 100 }, { k: "b", l: "Net odds (win per 1 risked)", d: 1, min: 0, s: 0.1 },
+          { k: "f", l: "Fraction of Kelly to use", d: 0.5, min: 0, max: 1, s: 0.05 }
+        ],
+        run: (x) => {
+          const p = x.p / 100, q = 1 - p, full = x.b > 0 ? (x.b * p - q) / x.b : 0;
+          if (full <= 0) return { out: "0%", note: "No edge at these odds. Do not bet." };
+          return { out: (full * x.f * 100).toFixed(1) + "%", note: `of capital · full Kelly is ${(full * 100).toFixed(1)}%` };
+        }
+      },
+      dscr: {
+        title: "Live DSCR reality check",
+        fields: [
+          { k: "i", l: "Operating income per year ($)", d: 120000, min: 0 }, { k: "n", l: "Interest per year ($)", d: 30000, min: 0 },
+          { k: "p", l: "Principal repaid per year ($)", d: 60000, min: 0 }
+        ],
+        run: (x) => {
+          const ds = x.n + x.p;
+          if (ds <= 0) return { out: "n/a", note: "No debt service entered." };
+          const r = x.i / ds;
+          return { out: r.toFixed(2) + "x", note: r < 1 ? `Shortfall of ${money(ds - x.i)} a year` : r < 1.25 ? "Covered, but lenders usually want 1.25x or more" : "Comfortably covered" };
+        }
+      },
+      funnel: {
+        title: "Live revenue funnel",
+        fields: [
+          { k: "i", l: "Impressions", d: 500000, min: 0 }, { k: "t", l: "Click-through rate (%)", d: 1.5, min: 0, s: 0.1 },
+          { k: "c", l: "Conversion rate (%)", d: 2, min: 0, s: 0.1 }, { k: "a", l: "Ticket size ($)", d: 60, min: 0 }
+        ],
+        run: (x) => {
+          const clicks = x.i * x.t / 100, orders = clicks * x.c / 100;
+          return { out: money(orders * x.a), note: `${Math.round(clicks).toLocaleString()} clicks · ${Math.round(orders).toLocaleString()} orders` };
+        }
+      },
+      curve: {
+        title: "Live experience curve",
+        fields: [
+          { k: "c", l: "Unit cost today ($)", d: 100, min: 0 }, { k: "v", l: "Cumulative volume today", d: 10000, min: 1 },
+          { k: "t", l: "Target cumulative volume", d: 80000, min: 1 }, { k: "d", l: "Cost drop per doubling (%)", d: 20, min: 0, max: 60 }
+        ],
+        run: (x) => {
+          if (x.v <= 0 || x.t <= 0) return { out: "n/a", note: "Volumes must be above zero." };
+          const dbl = Math.log2(x.t / x.v), cost = x.c * Math.pow(1 - x.d / 100, dbl);
+          return { out: money(cost), note: `${dbl.toFixed(1)} doublings · ${x.c > 0 ? Math.round((1 - cost / x.c) * 100) : 0}% lower than today` };
+        }
+      },
+      vc: {
+        title: "Live venture return math",
+        fields: [
+          { k: "f", l: "Fund size ($M)", d: 100, min: 0 }, { k: "m", l: "Return target (x the fund)", d: 3, min: 0, s: 0.5 },
+          { k: "o", l: "Ownership at exit (%)", d: 10, min: 0.1, max: 100, s: 0.5 }, { k: "s", l: "Share of returns from one company (%)", d: 50, min: 0, max: 100 }
+        ],
+        run: (x) => {
+          if (x.o <= 0) return { out: "n/a", note: "Ownership must be above zero." };
+          const need = x.f * x.m, exit = (need * (x.s / 100)) / (x.o / 100);
+          return { out: money(exit * 1e6), note: `exit needed · the fund must return ${money(need * 1e6)}` };
+        }
+      },
+      paths: {
+        title: "Live two-paths market sizing",
+        fields: [
+          { k: "n", l: "Top-down: people in the market", d: 10000000, min: 0 }, { k: "g", l: "Top-down: share who fit (%)", d: 8, min: 0, max: 100, s: 0.5 },
+          { k: "b", l: "Bottom-up: reachable customers", d: 700000, min: 0 }, { k: "s", l: "Spend per customer per year ($)", d: 120, min: 0 }
+        ],
+        run: (x) => {
+          const td = x.n * (x.g / 100) * x.s, bu = x.b * x.s, hi = Math.max(td, bu);
+          const gap = hi > 0 ? Math.abs(td - bu) / hi * 100 : 0;
+          return { out: gap.toFixed(0) + "%", note: `gap between paths · top-down ${money(td)} · bottom-up ${money(bu)} · ${gap <= 25 ? "close enough to trust the range" : "investigate the gap"}` };
+        }
+      }
+    };
     const STORAGE_KEY = "frameworks_library_workspace_v2";
-    const categories = ["All", "Saved", "In progress", "Marketing", "Product", "Growth", "Strategy", "Finance"];
+    const categories = ["All", "Saved", "In progress", "Marketing", "Product", "Growth", "Strategy", "Finance", "Consulting", "Founders"];
 
     function normalizeState(s) {
       const safeId = (v) => String(v ?? "").replace(/[^\w-]/g, "").slice(0, 60);
@@ -2020,7 +1624,7 @@
         .map((f, i) => ({
           id: safeId(f.id) || "custom-" + Date.now() + "-" + i,
           name: String(f.name || "Untitled"),
-          category: ["Marketing", "Product", "Growth", "Strategy", "Finance"].includes(f.category) ? f.category : "Strategy",
+          category: ["Marketing", "Product", "Growth", "Strategy", "Finance", "Consulting", "Founders"].includes(f.category) ? f.category : "Strategy",
           tags: Array.isArray(f.tags) ? f.tags.map(String) : ["Custom"],
           time: String(f.time || "30 min"),
           summary: String(f.summary || ""),
@@ -2229,22 +1833,16 @@
       const favSet = new Set(proj.favorites);
       const all = getAllFrameworks();
       const query = searchQuery.trim().toLowerCase();
+      const norm = (t) => String(t).toLowerCase().replace(/[^a-z0-9]+/g, " ");
+      const words = norm(query).split(" ").filter(Boolean);
 
       const filtered = all.filter((fw) => {
         const matchesCat =
           activeCategory === "All" ||
           (activeCategory === "Saved" ? favSet.has(fw.id) : activeCategory === "In progress" ? hasSavedWork(fw.id) : fw.category === activeCategory);
         const matchesTag = activeTag === "All" || (fw.tags || []).includes(activeTag);
-        const noteText = (proj.notes[fw.id] || "").toLowerCase();
-        const tagsText = (fw.tags || []).join(" ").toLowerCase();
-        const matchesSearch =
-          !query ||
-          fw.name.toLowerCase().includes(query) ||
-          fw.summary.toLowerCase().includes(query) ||
-          fw.pillars.toLowerCase().includes(query) ||
-          fw.category.toLowerCase().includes(query) ||
-          tagsText.includes(query) ||
-          noteText.includes(query);
+        const hay = norm([fw.name, fw.summary, fw.pillars, fw.category, (fw.tags || []).join(" "), proj.notes[fw.id] || ""].join(" "));
+        const matchesSearch = !words.length || words.every((w) => hay.includes(w));
         return matchesCat && matchesTag && matchesSearch;
       });
 
@@ -2335,6 +1933,22 @@
       const proj = getActiveProject();
       const ws = proj.worksheets[fw.id] || {};
       calcContainerEl.style.display = "block";
+
+      const cdef = calcDefs[fw.calc];
+      if (cdef) {
+        const v = {};
+        cdef.fields.forEach((f) => { v[f.k] = Number(ws["calc_" + f.k] ?? f.d); });
+        const r = cdef.run(v);
+        const attrs = (f) => `${f.s ? ` step="${f.s}"` : ""}${f.min !== undefined ? ` min="${f.min}"` : ""}${f.max !== undefined ? ` max="${f.max}"` : ""}`;
+        calcContainerEl.innerHTML = `
+          <div class="modal-section">
+            <h3>${esc(cdef.title)}</h3>
+            <div class="calc-grid">${cdef.fields.map((f) => `<div class="form-group"><label>${esc(f.l)}</label><input type="number" data-calc="calc_${f.k}" value="${v[f.k]}"${attrs(f)} /></div>`).join("")}</div>
+            <div class="calc-result"><span>${esc(r.note)}</span><span id="calc-output" class="calc-score">${esc(r.out)}</span></div>
+          </div>
+        `;
+        return;
+      }
 
       if (fw.calc === "rice") {
         const r = Number(ws.calc_r ?? 1000);
@@ -2594,7 +2208,11 @@
       const scored = getAllFrameworks()
         .map((fw) => {
           let score = 0;
-          if (fw.category === goal) score += 10;
+          const [gcat, gtags] = goal.split("|");
+          const gt = gtags ? gtags.split(",") : [];
+          if (fw.category === gcat) score += 10;
+          const hits = gt.filter((t) => (fw.tags || []).includes(t)).length;
+          if (hits) score += 8 + hits;
           if (stage !== "Any" && (fw.tags || []).includes(stage)) score += 4;
           const mins = parseInt(fw.time || "30", 10);
           if (timePref === "quick" && mins <= 30) score += 3;
@@ -2945,6 +2563,8 @@
       else if (activeModalId) { modalPushed = false; closeModal(); }
     });
     if (hashId()) openModal(hashId());
+
+    document.getElementById("subtitle").textContent = `${getAllFrameworks().length} playbooks with worksheets and notes for each project.`;
 
     const menuBtnEl = document.getElementById("menu-btn");
     const menuEl = document.getElementById("menu");
