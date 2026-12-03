@@ -3,6 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0d1b1b" />
+  <meta name="description" content="Marketing, product, growth, strategy and finance frameworks with worksheets and project notes." />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Frameworks" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>Frameworks Library — Clay Workspace</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -782,6 +791,7 @@
     }
 
     /* ===== Audit pass ===== */
+    [hidden] { display: none !important; }
     :focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 2px; }
     body.dark :focus-visible { outline-color: var(--clay-lemon); }
 
@@ -860,6 +870,7 @@
         <button type="button" id="open-finder-btn" class="secondary-btn">Find a framework</button>
         <button type="button" id="export-btn" class="secondary-btn">Export workspace</button>
         <button type="button" id="import-btn" class="secondary-btn">Import workspace</button>
+        <button type="button" id="install-btn" class="secondary-btn" hidden>Install app</button>
         <input type="file" id="import-file-input" accept=".json,application/json" style="display: none;" />
         <button type="button" id="open-add-btn" class="primary-btn">Add framework</button>
       </div>
@@ -870,6 +881,7 @@
         <span class="project-label">Project</span>
         <select id="project-select" class="project-select" aria-label="Select project workspace"></select>
         <button type="button" id="new-project-btn" class="secondary-btn small-btn">New project</button>
+        <button type="button" id="copy-project-btn" class="secondary-btn small-btn">Copy project summary</button>
       </div>
       <span id="project-stats" class="results-meta" style="margin-bottom: 0;"></span>
     </section>
@@ -880,7 +892,7 @@
           type="search"
           id="search-input"
           class="search-input"
-          placeholder="Search frameworks, tags, or your notes"
+          placeholder="Search frameworks, tags, or your notes (press /)"
           aria-label="Search frameworks"
         />
         <select id="tag-select" class="tag-select" aria-label="Filter by tag">
@@ -1219,7 +1231,7 @@
         example: "Duolingo pairs a daily reminder (Trigger) with a 3-minute lesson (Action), streak XP (Reward), and saved progress (Investment)."
       },
       {
-        id: "pmf-engine", name: "Sean Ellis PMF Survey", category: "Growth", tags: ["Early-Stage", "Retention"], time: "20 min", related: ["jtbd", "stp"],
+        id: "pmf-engine", name: "Sean Ellis PMF Survey", category: "Growth", tags: ["Early-Stage", "Retention"], time: "20 min", calc: "pmf", related: ["jtbd", "stp"],
         summary: "Quantify product-market fit by asking how disappointed users would be if you vanished.",
         pillars: "Very Disappointed % (>=40%) · Core Benefit · Ideal Persona · Improvements",
         whenToUse: "Before scaling marketing spend, to verify a core segment truly loves the product.",
@@ -1328,7 +1340,7 @@
         example: "Instead of +5% across departments, a team reviews every SaaS subscription from $0 and cuts unused tools."
       },
       {
-        id: "burn-multiple", name: "Burn Multiple", category: "Finance", tags: ["Early-Stage", "Fundraising"], time: "15 min", related: ["ltv-cac", "rule-of-40"],
+        id: "burn-multiple", name: "Burn Multiple", category: "Finance", tags: ["Early-Stage", "Fundraising"], time: "15 min", calc: "burn", related: ["ltv-cac", "rule-of-40"],
         summary: "Measure how much cash a startup burns to generate each dollar of net new ARR.",
         pillars: "Net Burn · Net New ARR · Capital Efficiency (< 1.5x Strong)",
         whenToUse: "During fundraising prep or runway reviews to prove growth isn't just bought with unsustainable burn.",
@@ -1349,7 +1361,7 @@
         example: "An acquirer projects 5-year cash flows, discounts at 10% WACC, and compares total NPV against the asking price."
       },
       {
-        id: "nrr", name: "Net Revenue Retention (NRR)", category: "Finance", tags: ["Scaling", "Retention", "B2B"], time: "20 min", related: ["cohort-retention", "ltv-cac"],
+        id: "nrr", name: "Net Revenue Retention (NRR)", category: "Finance", tags: ["Scaling", "Retention", "B2B"], time: "20 min", calc: "nrr", related: ["cohort-retention", "ltv-cac"],
         summary: "Track whether existing customers spend more over time than you lose to churn.",
         pillars: "Starting ARR · Expansion ARR · Contraction · Churned ARR",
         whenToUse: "For SaaS and subscription businesses where seat expansion and upsells drive compounding revenue.",
@@ -1359,7 +1371,7 @@
 
     const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     const STORAGE_KEY = "frameworks_library_workspace_v2";
-    const categories = ["All", "Saved", "Marketing", "Product", "Growth", "Strategy", "Finance"];
+    const categories = ["All", "Saved", "In progress", "Marketing", "Product", "Growth", "Strategy", "Finance"];
 
     function normalizeState(s) {
       const safeId = (v) => String(v ?? "").replace(/[^\w-]/g, "").slice(0, 60);
@@ -1427,6 +1439,7 @@
     let activeModalId = null;
     let lastFocusEl = null;
     let refreshTimer = null;
+    let modalPushed = false;
     let activeModalTab = "playbook";
     let toastTimer = null;
 
@@ -1453,6 +1466,8 @@
     function applyTheme(mode) {
       const isDark = mode === "dark";
       document.body.classList.toggle("dark", isDark);
+      const tc = document.querySelector('meta[name="theme-color"]');
+      if (tc) tc.content = isDark ? "#0d1b1b" : "#faf9f7";
       themeToggleBtnEl.textContent = isDark ? "Light mode" : "Night mode";
       try {
         localStorage.setItem(THEME_KEY, mode);
@@ -1531,7 +1546,7 @@
 
     function scheduleRefresh() {
       clearTimeout(refreshTimer);
-      refreshTimer = setTimeout(() => { renderProjectBar(); renderFrameworks(); }, 300);
+      refreshTimer = setTimeout(() => { renderProjectBar(); renderFilters(); renderFrameworks(); }, 300);
     }
 
     function renderProjectBar() {
@@ -1559,9 +1574,9 @@
       const proj = getActiveProject();
       filterBarEl.innerHTML = categories
         .map((cat) => {
-          const label = cat === "Saved" ? `★ Saved (${proj.favorites.length})` : cat;
+          const label = cat === "Saved" ? `Starred (${proj.favorites.length})` : cat === "In progress" ? `In progress (${getAllFrameworks().filter((f) => hasSavedWork(f.id)).length})` : cat;
           return `
-            <button type="button" class="filter-btn ${cat === activeCategory ? "active" : ""}" data-category="${cat}">
+            <button type="button" class="filter-btn ${cat === activeCategory ? "active" : ""}" data-category="${cat}" aria-pressed="${cat === activeCategory}">
               ${label}
             </button>
           `;
@@ -1586,7 +1601,7 @@
       const filtered = all.filter((fw) => {
         const matchesCat =
           activeCategory === "All" ||
-          (activeCategory === "Saved" ? favSet.has(fw.id) : fw.category === activeCategory);
+          (activeCategory === "Saved" ? favSet.has(fw.id) : activeCategory === "In progress" ? hasSavedWork(fw.id) : fw.category === activeCategory);
         const matchesTag = activeTag === "All" || (fw.tags || []).includes(activeTag);
         const noteText = (proj.notes[fw.id] || "").toLowerCase();
         const tagsText = (fw.tags || []).join(" ").toLowerCase();
@@ -1605,7 +1620,9 @@
 
       if (filtered.length === 0) {
         listEl.innerHTML = activeCategory === "Saved" && !query
-        ? `<div class="empty-state">Nothing saved in this project yet. Star a framework and it will show up here.</div>`
+        ? `<div class="empty-state">Nothing starred in this project yet. Star a framework and it will show up here.</div>`
+        : activeCategory === "In progress" && !query
+        ? `<div class="empty-state">No work started in this project. Open a framework and fill in a worksheet or add a note.</div>`
         : `<div class="empty-state">No frameworks match these filters. Clear the search or switch to <strong>All</strong>.</div>`;
         return;
       }
@@ -1657,7 +1674,19 @@
       tabWorksheetEl.style.display = tab === "worksheet" ? "block" : "none";
     }
 
+    function linkCalcLabels() {
+      calcContainerEl.querySelectorAll(".form-group").forEach((g) => {
+        const l = g.querySelector("label"), i = g.querySelector("input");
+        if (l && i && i.dataset.calc) { i.id = "calc-" + i.dataset.calc; l.htmlFor = i.id; }
+      });
+    }
+
     function renderCalculator(fw) {
+      renderCalculatorInner(fw);
+      linkCalcLabels();
+    }
+
+    function renderCalculatorInner(fw) {
       if (!fw.calc) {
         calcContainerEl.style.display = "none";
         calcContainerEl.innerHTML = "";
@@ -1724,6 +1753,49 @@
             </div>
           </div>
         `;
+      } else if (fw.calc === "nrr") {
+        const s0 = Number(ws.calc_s ?? 100000), ex = Number(ws.calc_x ?? 25000), co = Number(ws.calc_k ?? 5000), ch = Number(ws.calc_h ?? 8000);
+        const nrr = s0 > 0 ? ((s0 + ex - co - ch) / s0) * 100 : 0;
+        const grr = s0 > 0 ? ((s0 - co - ch) / s0) * 100 : 0;
+        calcContainerEl.innerHTML = `
+          <div class="modal-section">
+            <h3>Live NRR calculator</h3>
+            <div class="calc-grid">
+              <div class="form-group"><label>Starting ARR ($)</label><input type="number" data-calc="calc_s" value="${s0}" min="0" /></div>
+              <div class="form-group"><label>Expansion ARR ($)</label><input type="number" data-calc="calc_x" value="${ex}" min="0" /></div>
+              <div class="form-group"><label>Contraction ($)</label><input type="number" data-calc="calc_k" value="${co}" min="0" /></div>
+              <div class="form-group"><label>Churned ARR ($)</label><input type="number" data-calc="calc_h" value="${ch}" min="0" /></div>
+            </div>
+            <div class="calc-result"><span>Gross retention ${grr.toFixed(0)}% · ${nrr >= 100 ? "Grows without new logos" : "Shrinks without new logos"}</span><span id="calc-output" class="calc-score">${nrr.toFixed(0)}%</span></div>
+          </div>
+        `;
+      } else if (fw.calc === "burn") {
+        const b = Number(ws.calc_b ?? 1000000), n = Number(ws.calc_n ?? 800000);
+        const mult = n > 0 ? b / n : 0;
+        const verdict = n <= 0 ? "Enter net new ARR" : mult < 1 ? "Amazing" : mult < 1.5 ? "Great" : mult < 2 ? "Good" : mult < 3 ? "Suspect" : "Poor";
+        calcContainerEl.innerHTML = `
+          <div class="modal-section">
+            <h3>Live burn multiple calculator</h3>
+            <div class="calc-grid">
+              <div class="form-group"><label>Net burn ($)</label><input type="number" data-calc="calc_b" value="${b}" min="0" /></div>
+              <div class="form-group"><label>Net new ARR ($)</label><input type="number" data-calc="calc_n" value="${n}" min="0" /></div>
+            </div>
+            <div class="calc-result"><span>${verdict}</span><span id="calc-output" class="calc-score">${mult.toFixed(1)}x</span></div>
+          </div>
+        `;
+      } else if (fw.calc === "pmf") {
+        const t = Number(ws.calc_t ?? 50), v = Number(ws.calc_v ?? 18);
+        const pct = t > 0 ? (v / t) * 100 : 0;
+        calcContainerEl.innerHTML = `
+          <div class="modal-section">
+            <h3>Live PMF survey calculator</h3>
+            <div class="calc-grid">
+              <div class="form-group"><label>Responses</label><input type="number" data-calc="calc_t" value="${t}" min="0" /></div>
+              <div class="form-group"><label>Said "very disappointed"</label><input type="number" data-calc="calc_v" value="${v}" min="0" /></div>
+            </div>
+            <div class="calc-result"><span>${t < 40 ? "Under 40 responses is noisy · " : ""}${pct >= 40 ? "Clears the 40% line" : "Below the 40% line"}</span><span id="calc-output" class="calc-score">${pct.toFixed(0)}%</span></div>
+          </div>
+        `;
       } else if (fw.calc === "rule-of-40") {
         const g = Number(ws.calc_g ?? 35);
         const m = Number(ws.calc_m ?? 10);
@@ -1767,7 +1839,8 @@
       if (!fw) return;
 
       const proj = getActiveProject();
-      lastFocusEl = document.activeElement;
+      const wasOpen = activeModalId !== null;
+      if (!wasOpen) lastFocusEl = document.activeElement;
       activeModalId = id;
       modalBadgeEl.className = `badge badge-${fw.category.toLowerCase()}`;
       modalBadgeEl.textContent = fw.category;
@@ -1792,6 +1865,12 @@
       renderWorksheetFields(fw);
       syncModalFavButton();
       setModalTab("playbook");
+      try {
+        if (location.hash.slice(1) !== id) {
+          if (wasOpen) history.replaceState(null, "", "#" + id);
+          else { history.pushState(null, "", "#" + id); modalPushed = true; }
+        }
+      } catch (err) {}
       modalBackdropEl.classList.add("open");
       modalCloseBtnEl.focus();
     }
@@ -1800,6 +1879,12 @@
       activeModalId = null;
       modalBackdropEl.classList.remove("open");
       if (lastFocusEl && document.contains(lastFocusEl)) lastFocusEl.focus();
+      try {
+        if (location.hash) {
+          if (modalPushed) { modalPushed = false; history.back(); }
+          else history.replaceState(null, "", location.pathname + location.search);
+        }
+      } catch (err) {}
     }
 
     function syncModalFavButton() {
@@ -1988,7 +2073,7 @@
           restored.value = input.value;
           restored.focus();
           const len = restored.value.length;
-          restored.setSelectionRange(len, len);
+          try { restored.setSelectionRange(len, len); } catch (err) {}
         }
       }
       scheduleRefresh();
@@ -2150,6 +2235,80 @@
     renderTagsDropdown();
     renderFilters();
     renderFrameworks();
+    function projectMarkdown() {
+      const proj = getActiveProject();
+      let md = `# ${proj.name}\n\n`;
+      let n = 0;
+      getAllFrameworks().filter((fw) => hasSavedWork(fw.id)).forEach((fw) => {
+        n++;
+        const ws = proj.worksheets[fw.id] || {};
+        md += `## ${fw.name} (${fw.category})\n\n`;
+        fw.pillars.split("·").map((s) => s.trim()).filter(Boolean).forEach((p, i) => {
+          const v = ws[`part_${i}`];
+          if (v && String(v).trim()) md += `### ${p}\n${v}\n\n`;
+        });
+        const note = proj.notes[fw.id];
+        if (note && note.trim()) md += `### Notes\n${note}\n\n`;
+      });
+      return n ? md : null;
+    }
+
+    document.getElementById("copy-project-btn").addEventListener("click", () => {
+      const md = projectMarkdown();
+      if (!md) { showToast("Nothing to copy yet. Fill a worksheet or add a note first."); return; }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(md).then(() => showToast("Project summary copied")).catch(() => fallbackCopy(md));
+      } else {
+        fallbackCopy(md);
+      }
+    });
+
+    let deferredInstall = null;
+    const installBtnEl = document.getElementById("install-btn");
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstall = e;
+      installBtnEl.hidden = false;
+    });
+    window.addEventListener("appinstalled", () => { installBtnEl.hidden = true; });
+    installBtnEl.addEventListener("click", async () => {
+      if (!deferredInstall) return;
+      deferredInstall.prompt();
+      try { await deferredInstall.userChoice; } catch (err) {}
+      deferredInstall = null;
+      installBtnEl.hidden = true;
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "/" && !e.metaKey && !e.ctrlKey && !e.altKey && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) && !document.querySelector(".modal-backdrop.open")) {
+        e.preventDefault();
+        searchInputEl.focus();
+      }
+      if (e.key === "Tab") {
+        const open = document.querySelector(".modal-backdrop.open .modal");
+        if (!open) return;
+        const f = [...open.querySelectorAll('button, input, select, textarea, [tabindex]:not([tabindex="-1"])')].filter((el) => !el.disabled && el.offsetParent !== null);
+        if (!f.length) return;
+        const first = f[0], last = f[f.length - 1];
+        if (!open.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+        else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+
+    function hashId() {
+      try { return decodeURIComponent(location.hash.slice(1)); } catch (err) { return ""; }
+    }
+    window.addEventListener("popstate", () => {
+      const id = hashId();
+      if (id) { if (id !== activeModalId) openModal(id); }
+      else if (activeModalId) { modalPushed = false; closeModal(); }
+    });
+    if (hashId()) openModal(hashId());
+
+    if ("serviceWorker" in navigator && location.protocol !== "file:") {
+      window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+    }
   </script>
 </body>
 </html>
