@@ -1,0 +1,2155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Frameworks Library — Clay Workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --primary: #0a0a0a;
+      --primary-pressed: #262626;
+      --on-primary: #ffffff;
+      --ink: #0a0a0a;
+      --body: #2d2d2a;
+      --charcoal: #2d2d2a;
+      --mute: #5f5b53;
+      --ash: #8d877c;
+      --hairline: #dad4c8;
+      --hairline-soft: #eae5dc;
+      --canvas: #faf9f7;
+      --surface-soft: #f2efe9;
+      --surface-card: #ffffff;
+      --surface-doc: #ffffff;
+      --surface-dark: #1a3a3a;
+      --link-teal: #1a3a3a;
+      --accent-blue: #146ef5;
+      --accent-blue-soft: #e6f0ff;
+      --accent-red: #c8235d;
+      --accent-red-soft: #ffe4ee;
+      --accent-green: #1a3a3a;
+      --accent-green-soft: #d7f0ee;
+      --accent-purple: #5b3cc4;
+      --accent-purple-soft: #efeafd;
+      --clay-pink: #ff4d8b;
+      --clay-teal: #1a3a3a;
+      --clay-lavender: #b8a4ed;
+      --clay-peach: #ffb084;
+      --clay-lemon: #fbbd41;
+      --clay-shadow: 0 2px 4px rgba(0, 0, 0, 0.06), 0 -1px 1px rgba(0, 0, 0, 0.04) inset;
+      --focus-ring: rgba(20, 110, 245, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--canvas);
+      color: var(--body);
+      line-height: 1.5;
+      padding: 24px 16px 56px;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 20px;
+      margin-bottom: 18px;
+      border-bottom: 1px dashed var(--hairline);
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .mascot {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.7px;
+      line-height: 1.2;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+
+    .subtitle {
+      color: var(--mute);
+      font-size: 0.9rem;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .project-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface-card);
+      border: 1px solid var(--hairline);
+      border-radius: 16px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--clay-shadow);
+    }
+
+    .project-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .project-label {
+      font-family: "Space Mono", monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--mute);
+    }
+
+    .project-select {
+      height: 36px;
+      padding: 4px 12px;
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--canvas);
+      border: 1px solid var(--hairline);
+      border-radius: 9999px;
+      outline: none;
+    }
+
+    .primary-btn {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1.5px solid var(--ink);
+      border-radius: 9999px;
+      padding: 8px 18px;
+      height: 40px;
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    .primary-btn:hover {
+      background: var(--clay-pink);
+      border-color: var(--ink);
+      color: #ffffff;
+      transform: translate(2px, -2px);
+      box-shadow: -4px 4px 0 var(--ink);
+    }
+
+    .secondary-btn {
+      background: var(--surface-card);
+      color: var(--ink);
+      border: 1px solid var(--hairline);
+      border-radius: 9999px;
+      padding: 7px 14px;
+      height: 40px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: var(--clay-shadow);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+
+    .secondary-btn:hover {
+      border-color: var(--ink);
+      transform: translate(1px, -1px);
+      box-shadow: -3px 3px 0 var(--ink);
+    }
+
+    .small-btn {
+      height: 34px;
+      padding: 5px 12px;
+      font-size: 0.8rem;
+    }
+
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .search-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 220px;
+      height: 42px;
+      padding: 8px 16px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      border: 1px solid var(--hairline);
+      border-radius: 12px;
+      background: var(--surface-card);
+      color: var(--ink);
+      box-shadow: var(--clay-shadow);
+      outline: none;
+    }
+
+    .search-input::placeholder {
+      color: var(--ash);
+    }
+
+    .search-input:focus {
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 3px var(--focus-ring);
+    }
+
+    .tag-select {
+      height: 42px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 600;
+      border: 1px solid var(--hairline);
+      border-radius: 12px;
+      background: var(--surface-card);
+      color: var(--ink);
+      box-shadow: var(--clay-shadow);
+      outline: none;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--hairline);
+      background: var(--surface-card);
+      color: var(--body);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 7px 15px;
+      border-radius: 9999px;
+      cursor: pointer;
+      box-shadow: var(--clay-shadow);
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--ink);
+      transform: translateY(-1px);
+    }
+
+    .filter-btn.active {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+
+    .results-meta {
+      font-family: "Space Mono", monospace;
+      font-size: 0.78rem;
+      color: var(--mute);
+      margin-bottom: 14px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface-card);
+      border: 1px solid var(--hairline);
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      box-shadow: var(--clay-shadow);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+
+    .card:hover {
+      border-color: var(--ink);
+      transform: translate(3px, -3px);
+      box-shadow: -5px 5px 0 var(--ink);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+
+    .badge-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-block;
+      font-family: "Space Mono", monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    /* Clay saturated brand swatch palette */
+    .badge-marketing  { background: var(--clay-pink); color: #ffffff; }
+    .badge-product    { background: var(--clay-lavender); color: #0a0a0a; }
+    .badge-growth     { background: var(--clay-teal); color: #ffffff; }
+    .badge-strategy   { background: var(--clay-peach); color: #0a0a0a; }
+    .badge-finance    { background: var(--clay-lemon); color: #0a0a0a; }
+    .badge-custom     { background: var(--surface-soft); color: var(--ink); border: 1px solid var(--hairline); }
+    .badge-saved-work { background: #d7f0ee; color: #1a3a3a; }
+
+    .fav-btn {
+      background: var(--canvas);
+      border: 1px solid var(--hairline);
+      border-radius: 9999px;
+      width: 32px;
+      height: 32px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      color: var(--ash);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .fav-btn:hover,
+    .fav-btn.is-fav {
+      background: var(--clay-lemon);
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    .card h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      line-height: 1.3;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: var(--mute);
+      margin-bottom: 12px;
+      flex-grow: 1;
+    }
+
+    .card-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+      font-family: "Space Mono", monospace;
+      font-size: 0.72rem;
+      color: var(--mute);
+    }
+
+    .pillars {
+      font-size: 0.8rem;
+      color: var(--ink);
+      background: var(--canvas);
+      border: 1px dashed var(--hairline);
+      padding: 8px 10px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+
+    .card-hint {
+      font-size: 0.82rem;
+      color: var(--clay-teal);
+      font-weight: 700;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 40px 20px;
+      background: var(--surface-card);
+      border: 1px dashed var(--hairline);
+      border-radius: 18px;
+      color: var(--mute);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 10, 10, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface-card);
+      border: 1.5px solid var(--ink);
+      border-radius: 22px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: -8px 8px 0 var(--ink);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .modal-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .close-btn {
+      background: var(--canvas);
+      border: 1px solid var(--hairline);
+      border-radius: 9999px;
+      width: 32px;
+      height: 32px;
+      font-size: 1.15rem;
+      line-height: 1;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .delete-btn {
+      background: var(--accent-red-soft);
+      color: var(--accent-red);
+      border: 1px solid var(--clay-pink);
+      border-radius: 9999px;
+      padding: 5px 12px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .modal h2 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+
+    .modal-summary {
+      color: var(--mute);
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+    }
+
+    .modal-tabs {
+      display: flex;
+      gap: 8px;
+      border-bottom: 1px dashed var(--hairline);
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+    }
+
+    .tab-btn {
+      background: var(--canvas);
+      border: 1px solid var(--hairline);
+      border-radius: 9999px;
+      padding: 6px 14px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--mute);
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
+    }
+
+    .modal-section {
+      margin-bottom: 12px;
+      padding: 14px 16px;
+      background: var(--canvas);
+      border: 1px solid var(--hairline);
+      border-radius: 14px;
+    }
+
+    .modal-section.callout-tip { background: #e6f0ff; border-color: #c2daff; }
+    .modal-section.callout-example { background: #d7f0ee; border-color: #b4e0dc; }
+    .modal-section.callout-notes { background: #efeafd; border-color: #d6c8fb; }
+
+    .modal-section h3 {
+      font-family: "Space Mono", monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .modal-section p {
+      font-size: 0.9rem;
+      color: var(--body);
+    }
+
+    .related-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .related-chip {
+      background: var(--surface-card);
+      border: 1px solid var(--hairline);
+      border-radius: 9999px;
+      padding: 4px 12px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .related-chip:hover {
+      border-color: var(--ink);
+      background: var(--clay-lemon);
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .calc-result {
+      background: var(--clay-teal);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .calc-score {
+      color: var(--clay-lemon);
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    .worksheet-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 9px 12px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      border: 1px solid var(--hairline);
+      border-radius: 10px;
+      background: var(--surface-card);
+      color: var(--ink);
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 3px var(--focus-ring);
+    }
+
+    .form-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .finder-recs {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .rec-item {
+      background: var(--canvas);
+      border: 1px solid var(--hairline);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--ink);
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 9999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    body.dark {
+      --primary: #fbbd41;
+      --primary-pressed: #ff4d8b;
+      --on-primary: #0a0a0a;
+      --ink: #f7f5f0;
+      --body: #d6d2c9;
+      --charcoal: #d6d2c9;
+      --mute: #9d988e;
+      --ash: #757068;
+      --hairline: #34363d;
+      --hairline-soft: #2a2c32;
+      --canvas: #111214;
+      --surface-soft: #25272c;
+      --surface-card: #1b1c20;
+      --surface-doc: #1b1c20;
+      --surface-dark: #1a3a3a;
+      --link-teal: #5eead4;
+      --accent-blue: #60a5fa;
+      --accent-blue-soft: #1c2a3d;
+      --accent-red: #ff80ab;
+      --accent-red-soft: #3a1a26;
+      --accent-green: #5eead4;
+      --accent-green-soft: #172e2c;
+      --accent-purple: #c4b5fd;
+      --accent-purple-soft: #28203d;
+      --clay-shadow: 0 2px 6px rgba(0, 0, 0, 0.35), 0 1px 0 rgba(255, 255, 255, 0.04) inset;
+    }
+
+    body.dark .card:hover {
+      border-color: #fbbd41;
+      box-shadow: -5px 5px 0 #fbbd41;
+    }
+
+    body.dark .primary-btn {
+      border-color: #fbbd41;
+    }
+
+    body.dark .primary-btn:hover {
+      background: var(--clay-pink);
+      border-color: #0a0a0a;
+      color: #ffffff;
+      box-shadow: -4px 4px 0 #fbbd41;
+    }
+
+    body.dark .secondary-btn:hover {
+      border-color: #f7f5f0;
+      box-shadow: -3px 3px 0 #f7f5f0;
+    }
+
+    body.dark .filter-btn.active {
+      background: #f7f5f0;
+      color: #111214;
+      border-color: #f7f5f0;
+    }
+
+    body.dark .card-hint {
+      color: var(--clay-lemon);
+    }
+
+    body.dark .modal {
+      border-color: #4b4e57;
+      box-shadow: -8px 8px 0 #000000;
+    }
+
+    body.dark .modal-section.callout-tip {
+      background: #1c2a3d;
+      border-color: #2f496b;
+    }
+
+    body.dark .modal-section.callout-example {
+      background: #172e2c;
+      border-color: #28524e;
+    }
+
+    body.dark .modal-section.callout-notes {
+      background: #28203d;
+      border-color: #45366b;
+    }
+
+    body.dark .tab-btn.active {
+      background: #f7f5f0;
+      color: #111214;
+      border-color: #f7f5f0;
+    }
+
+    body.dark .toast {
+      background: #fbbd41;
+      color: #0a0a0a;
+    }
+
+    /* ===== Audit pass ===== */
+    :focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 2px; }
+    body.dark :focus-visible { outline-color: var(--clay-lemon); }
+
+    /* Night mode: teal-black, not neutral grey */
+    body.dark {
+      --canvas: #0d1b1b;
+      --surface-card: #132424;
+      --surface-soft: #1a2f2f;
+      --hairline: #2a4545;
+      --hairline-soft: #223a3a;
+      --clay-teal: #5eead4;
+    }
+
+    /* Color encodes state, not category: quiet chips, saturation only where work exists */
+    .badge, .project-label, .modal-section h3 { text-transform: none; letter-spacing: 0; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: inherit; font-size: 0.76rem; font-weight: 600;
+      background: var(--surface-soft); color: var(--body); border: 1px solid var(--hairline);
+    }
+    .badge::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--dot, var(--ash)); }
+    .badge-marketing { --dot: var(--clay-pink); }
+    .badge-product   { --dot: var(--clay-lavender); }
+    .badge-growth    { --dot: var(--clay-teal); }
+    .badge-strategy  { --dot: var(--clay-peach); }
+    .badge-finance   { --dot: var(--clay-lemon); }
+    .badge-custom::before, .badge-saved-work::before { display: none; }
+    .badge-saved-work { background: var(--clay-lemon); color: #0a0a0a; border-color: transparent; }
+    .cat-marketing { --cat: var(--clay-pink); }
+    .cat-product   { --cat: var(--clay-lavender); }
+    .cat-growth    { --cat: var(--clay-teal); }
+    .cat-strategy  { --cat: var(--clay-peach); }
+    .cat-finance   { --cat: var(--clay-lemon); }
+    .card.has-work {
+      background-image: linear-gradient(var(--cat), var(--cat));
+      background-size: 100% 4px; background-repeat: no-repeat;
+    }
+
+    /* Less chrome per card */
+    .pillars {
+      background: none; border: 0; padding: 0; color: var(--mute); font-size: 0.8rem;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .pillars strong { color: var(--ink); }
+    header, .modal-tabs { border-bottom-style: solid; }
+    .modal-section h3 { font-family: inherit; font-size: 0.85rem; }
+
+    @media (max-width: 640px) {
+      .header-actions { width: 100%; }
+      .header-actions .secondary-btn, .header-actions .primary-btn { flex: 1 1 auto; }
+      .toast { left: 16px; right: 16px; text-align: center; border-radius: 14px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; animation: none !important; }
+      .card:hover, .primary-btn:hover, .secondary-btn:hover, .filter-btn:hover { transform: none; }
+    }
+  </style>
+</head>
+<body class="dark">
+  <div class="container">
+    <header>
+      <div class="brand-row">
+        <svg class="mascot" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="40" height="40" rx="14" fill="#ffb084" stroke="#0a0a0a" stroke-width="1.8" />
+          <circle cx="17" cy="24" r="9" fill="#ff4d8b" stroke="#0a0a0a" stroke-width="1.6" />
+          <circle cx="27" cy="18" r="8" fill="#b8a4ed" stroke="#0a0a0a" stroke-width="1.6" />
+          <circle cx="25" cy="28" r="6" fill="#fbbd41" stroke="#0a0a0a" stroke-width="1.6" />
+        </svg>
+        <div>
+          <h1>Frameworks Library</h1>
+          <p class="subtitle">40 playbooks with calculators, worksheets, and notes for each project.</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" id="theme-toggle-btn" class="secondary-btn">Light mode</button>
+        <button type="button" id="open-finder-btn" class="secondary-btn">Find a framework</button>
+        <button type="button" id="export-btn" class="secondary-btn">Export workspace</button>
+        <button type="button" id="import-btn" class="secondary-btn">Import workspace</button>
+        <input type="file" id="import-file-input" accept=".json,application/json" style="display: none;" />
+        <button type="button" id="open-add-btn" class="primary-btn">Add framework</button>
+      </div>
+    </header>
+
+    <section class="project-bar" aria-label="Workspace projects">
+      <div class="project-left">
+        <span class="project-label">Project</span>
+        <select id="project-select" class="project-select" aria-label="Select project workspace"></select>
+        <button type="button" id="new-project-btn" class="secondary-btn small-btn">New project</button>
+      </div>
+      <span id="project-stats" class="results-meta" style="margin-bottom: 0;"></span>
+    </section>
+
+    <section class="controls" aria-label="Filter and search frameworks">
+      <div class="search-row">
+        <input
+          type="search"
+          id="search-input"
+          class="search-input"
+          placeholder="Search frameworks, tags, or your notes"
+          aria-label="Search frameworks"
+        />
+        <select id="tag-select" class="tag-select" aria-label="Filter by tag">
+          <option value="All">All Tags</option>
+        </select>
+      </div>
+      <div id="filter-bar" class="filter-bar" role="group" aria-label="Filter by category"></div>
+    </section>
+
+    <p id="results-meta" class="results-meta"></p>
+
+    <main id="framework-list" class="grid"></main>
+  </div>
+
+  <!-- Detail / Worksheet Modal -->
+  <div id="modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <div class="modal-header">
+        <span id="modal-badge" class="badge"></span>
+        <div class="modal-actions">
+          <button type="button" id="copy-md-btn" class="secondary-btn small-btn">Copy Markdown</button>
+          <button type="button" id="modal-delete-btn" class="delete-btn" style="display: none;">Delete</button>
+          <button type="button" id="modal-fav-btn" class="fav-btn" aria-label="Toggle favorite">☆</button>
+          <button type="button" id="modal-close-btn" class="close-btn" aria-label="Close details">&times;</button>
+        </div>
+      </div>
+
+      <h2 id="modal-title"></h2>
+      <p id="modal-summary" class="modal-summary"></p>
+
+      <div class="modal-tabs" role="tablist">
+        <button type="button" role="tab" aria-selected="true" class="tab-btn active" data-tab="playbook">Playbook</button>
+        <button type="button" role="tab" aria-selected="false" class="tab-btn" data-tab="worksheet">Worksheet</button>
+      </div>
+
+      <div id="tab-playbook">
+        <div class="modal-section">
+          <h3>Key parts</h3>
+          <p id="modal-pillars"></p>
+        </div>
+        <div class="modal-section callout-tip">
+          <h3>When to use it</h3>
+          <p id="modal-when"></p>
+        </div>
+        <div class="modal-section callout-example">
+          <h3>Real-world example</h3>
+          <p id="modal-example"></p>
+        </div>
+        <div class="modal-section">
+          <h3>Related frameworks</h3>
+          <div id="modal-related" class="related-links"></div>
+        </div>
+      </div>
+
+      <div id="tab-worksheet" style="display: none;">
+        <div id="calculator-container" style="display: none;"></div>
+        <div id="canvas-fields-container" class="worksheet-grid"></div>
+        <div class="modal-section callout-notes" style="margin-top: 12px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+            <h3 style="margin-bottom:0;">Project notes</h3>
+            <span id="notes-status" style="font-size:0.75rem;font-weight:600;color:var(--accent-purple);"></span>
+          </div>
+          <div class="form-group" style="margin-bottom: 0;">
+            <textarea
+              id="modal-notes"
+              rows="3"
+              placeholder="Takeaways and next steps for this project"
+            ></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Framework Finder Wizard Modal -->
+  <div id="finder-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="finder-title">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="finder-title" style="margin-bottom: 0;">Find the right framework</h2>
+        <button type="button" id="finder-close-btn" class="close-btn" aria-label="Close finder">&times;</button>
+      </div>
+      <p class="modal-summary">Answer three questions to get your top three matches.</p>
+
+      <div class="form-group">
+        <label for="finder-goal">1. What is your main goal right now?</label>
+        <select id="finder-goal">
+          <option value="Marketing">Positioning, messaging, or getting leads (Marketing)</option>
+          <option value="Product">Deciding what to build or understanding users (Product)</option>
+          <option value="Growth">Improving activation, retention, or loops (Growth)</option>
+          <option value="Strategy">Long-term moat, competition, or market entry (Strategy)</option>
+          <option value="Finance">Pricing, unit economics, or budgeting (Finance)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="finder-stage">2. What stage is your product or company?</label>
+        <select id="finder-stage">
+          <option value="Early-Stage">Early-Stage / Exploring</option>
+          <option value="Scaling">Scaling / Optimizing</option>
+          <option value="Any">Any Stage</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="finder-time">3. How much time do you have?</label>
+        <select id="finder-time">
+          <option value="quick">Quick check (15–30 min)</option>
+          <option value="deep">Deep workshop (45+ min)</option>
+        </select>
+      </div>
+
+      <div id="finder-results" class="finder-recs"></div>
+    </div>
+  </div>
+
+  <!-- Add Framework Modal -->
+  <div id="add-modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="add-modal-title">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="add-modal-title" style="margin-bottom: 0;">Add a Custom Framework</h2>
+        <button type="button" id="add-close-btn" class="close-btn" aria-label="Close form">&times;</button>
+      </div>
+      <form id="add-framework-form">
+        <div class="form-group">
+          <label for="fw-name">Framework Name *</label>
+          <input type="text" id="fw-name" required placeholder="e.g., Value Proposition Canvas" />
+        </div>
+        <div class="form-group">
+          <label for="fw-category">Category *</label>
+          <select id="fw-category" required>
+            <option value="Marketing">Marketing</option>
+            <option value="Product">Product</option>
+            <option value="Growth">Growth</option>
+            <option value="Strategy">Strategy</option>
+            <option value="Finance">Finance</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="fw-summary">Short Summary *</label>
+          <textarea id="fw-summary" rows="2" required placeholder="One sentence explaining what this framework helps you do."></textarea>
+        </div>
+        <div class="form-group">
+          <label for="fw-pillars">Key Parts (separate with · ) *</label>
+          <input type="text" id="fw-pillars" required placeholder="e.g., Customer Jobs · Pains · Gains" />
+        </div>
+        <div class="form-group">
+          <label for="fw-when">When to Use It</label>
+          <textarea id="fw-when" rows="2" placeholder="Optional: when does this work best?"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="fw-example">Real-World Example</label>
+          <textarea id="fw-example" rows="2" placeholder="Optional: add a quick example."></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="button" id="add-cancel-btn" class="secondary-btn">Cancel</button>
+          <button type="submit" class="primary-btn">Save framework</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- New Project Modal -->
+  <div id="project-modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="project-modal-title">
+    <div class="modal" style="max-width: 420px;">
+      <div class="modal-header">
+        <h2 id="project-modal-title" style="margin-bottom: 0;">Create New Project</h2>
+        <button type="button" id="project-close-btn" class="close-btn" aria-label="Close">&times;</button>
+      </div>
+      <form id="new-project-form">
+        <div class="form-group">
+          <label for="new-project-name">Project Name *</label>
+          <input type="text" id="new-project-name" required placeholder="e.g., Q1 Launch or SaaS MVP" />
+        </div>
+        <div class="form-actions">
+          <button type="button" id="project-cancel-btn" class="secondary-btn">Cancel</button>
+          <button type="submit" class="primary-btn">Create project</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const builtInFrameworks = [
+      // MARKETING (8)
+      {
+        id: "4ps", name: "4Ps of Marketing", category: "Marketing", tags: ["Early-Stage", "Pricing", "Launch"], time: "30 min", related: ["stp", "positioning-canvas"],
+        summary: "Plan how to position and sell an offer using four core levers.",
+        pillars: "Product · Price · Place · Promotion",
+        whenToUse: "When launching a new product, entering a new market, or diagnosing why sales are stalling.",
+        example: "A specialty coffee brand adjusts Price ($16/bag), Place (DTC + grocers), and Promotion (tasting pop-ups) around a single-origin roast."
+      },
+      {
+        id: "stp", name: "STP Framework", category: "Marketing", tags: ["Early-Stage", "B2B", "Positioning"], time: "45 min", related: ["positioning-canvas", "jtbd"],
+        summary: "Focus marketing spend by dividing the market and tailoring your message.",
+        pillars: "Segmentation · Targeting · Positioning",
+        whenToUse: "When your messaging feels too generic and you need to pick a specific segment to win first.",
+        example: "A project tool segments teams by size, targets 10–50 person design agencies, and positions as 'built for client-facing sprints.'"
+      },
+      {
+        id: "aida", name: "AIDA Model", category: "Marketing", tags: ["Early-Stage", "Acquisition", "Copywriting"], time: "15 min", related: ["storybrand", "positioning-canvas"],
+        summary: "Map the psychological stages a buyer moves through before purchasing.",
+        pillars: "Attention · Interest · Desire · Action",
+        whenToUse: "When writing landing pages, ad campaigns, or email sequences that need a clear flow from hook to CTA.",
+        example: "A fitness app opens with a bold stat (Attention), explains 10-minute workouts (Interest), shows results (Desire), and offers a 7-day trial (Action)."
+      },
+      {
+        id: "positioning-canvas", name: "Positioning Canvas", category: "Marketing", tags: ["B2B", "Early-Stage", "Positioning"], time: "60 min", related: ["stp", "value-prop"],
+        summary: "Define why your product wins for a specific audience compared to alternatives.",
+        pillars: "Competitive Alternatives · Unique Attributes · Value · Target Customer",
+        whenToUse: "When prospects compare you to the wrong competitors or struggle to understand what makes you different.",
+        example: "Instead of competing with Excel, a bookkeeping startup positions against 'hiring a part-time bookkeeper' for solo freelancers."
+      },
+      {
+        id: "storybrand", name: "StoryBrand SB7", category: "Marketing", tags: ["Copywriting", "Launch"], time: "45 min", related: ["aida", "jtbd"],
+        summary: "Frame your customer as the hero and your product as the guide.",
+        pillars: "Character · Problem · Guide · Plan · Call to Action · Failure · Success",
+        whenToUse: "When rewriting your homepage hero and product narrative so visitors immediately 'get' what you do.",
+        example: "A tax app stops bragging about AI and leads with: 'File freelance taxes in 15 minutes without overpaying.'"
+      },
+      {
+        id: "bullseye", name: "Bullseye Traction", category: "Marketing", tags: ["Early-Stage", "Acquisition"], time: "30 min", related: ["aarrr", "ice"],
+        summary: "Test 3 promising acquisition channels at low cost before doubling down on one.",
+        pillars: "Brainstorm 19 Channels · Rank Top 3 · Run Cheap Tests · Focus on 1 Winner",
+        whenToUse: "When you don't yet know which marketing channel will reliably bring customers.",
+        example: "A B2B dev tool tests SEO, engineering podcasts, and GitHub sponsorships; podcasts convert 4x better, so they double down."
+      },
+      {
+        id: "7ps", name: "7Ps Service Marketing", category: "Marketing", tags: ["Scaling", "B2B"], time: "45 min", related: ["4ps", "kano"],
+        summary: "Extend the 4Ps for service and SaaS businesses where delivery experience matters.",
+        pillars: "Product · Price · Place · Promotion · People · Process · Physical Evidence",
+        whenToUse: "When selling high-touch B2B services or SaaS where onboarding and support drive renewals.",
+        example: "An enterprise security vendor wins deals through white-glove onboarding (Process) and SOC2 trust portals (Physical Evidence)."
+      },
+      {
+        id: "content-matrix", name: "TOFU-MOFU-BOFU Funnel", category: "Marketing", tags: ["Scaling", "Acquisition", "B2B"], time: "30 min", related: ["aida", "aarrr"],
+        summary: "Match content formats to where buyers are in their awareness journey.",
+        pillars: "Top of Funnel (Awareness) · Middle of Funnel (Evaluation) · Bottom of Funnel (Decision)",
+        whenToUse: "When planning an editorial calendar so you don't only publish educational posts with no conversion path.",
+        example: "Industry benchmarks (TOFU) feed into comparison guides (MOFU) and ROI calculators / case studies (BOFU)."
+      },
+
+      // PRODUCT (8)
+      {
+        id: "rice", name: "RICE Scoring", category: "Product", tags: ["Scaling", "Prioritization"], time: "20 min", calc: "rice", related: ["ice", "kano"],
+        summary: "Prioritize product ideas objectively by comparing expected value against effort.",
+        pillars: "Reach · Impact · Confidence · Effort",
+        whenToUse: "When your product backlog is overflowing and stakeholders disagree on what to build next.",
+        example: "An onboarding checklist reaches 5,000 users/month with high confidence and 1 week of effort, outscoring a custom theme builder."
+      },
+      {
+        id: "jtbd", name: "Jobs-to-be-Done (JTBD)", category: "Product", tags: ["Early-Stage", "Discovery"], time: "45 min", related: ["value-prop", "double-diamond"],
+        summary: "Understand the real progress customers are hiring your product to make.",
+        pillars: "Functional Job · Emotional Job · Social Job · Switching Triggers",
+        whenToUse: "During customer discovery interviews or when designing a new product from scratch.",
+        example: "Commuters hire a morning milkshake not just for taste, but to stay full and entertained on a 40-minute drive."
+      },
+      {
+        id: "kano", name: "Kano Model", category: "Product", tags: ["Scaling", "Prioritization"], time: "45 min", related: ["rice", "value-prop"],
+        summary: "Classify features by how they affect customer satisfaction over time.",
+        pillars: "Basic Needs · Performance Features · Delighters",
+        whenToUse: "When planning a release to balance must-have reliability with memorable differentiators.",
+        example: "Fast search is a Basic Need for e-commerce, free 2-day shipping is Performance, and 1-click returns is a Delighter."
+      },
+      {
+        id: "double-diamond", name: "Double Diamond", category: "Product", tags: ["Early-Stage", "Discovery"], time: "60 min", related: ["jtbd", "ost"],
+        summary: "Separate exploring the right problem from building the right solution.",
+        pillars: "Discover · Define · Develop · Deliver",
+        whenToUse: "When a team jumps straight into building features before validating what users actually struggle with.",
+        example: "A hospital team interviews patients (Discover), narrows discharge confusion (Define), prototypes plain cards (Develop), and ships (Deliver)."
+      },
+      {
+        id: "ost", name: "Opportunity Solution Tree", category: "Product", tags: ["Scaling", "Discovery", "Prioritization"], time: "60 min", related: ["double-diamond", "north-star"],
+        summary: "Connect desired business outcomes to customer opportunities and testable solutions.",
+        pillars: "Desired Outcome · Opportunities · Solutions · Assumption Tests",
+        whenToUse: "In continuous product discovery when you want to ensure every feature maps to a measurable outcome.",
+        example: "To lift 30-day retention, a team maps 'forgot to return' → tests weekly digest emails vs. Slack reminders."
+      },
+      {
+        id: "value-prop", name: "Value Proposition Canvas", category: "Product", tags: ["Early-Stage", "Positioning"], time: "30 min", related: ["jtbd", "positioning-canvas"],
+        summary: "Align what your product builds directly to customer pains and desired gains.",
+        pillars: "Customer Jobs · Pains · Gains · Pain Relievers · Gain Creators",
+        whenToUse: "Before writing specs for a new feature or MVP to verify it solves a real pain.",
+        example: "A scheduling app maps 'back-and-forth emails' (Pain) directly to '1-click booking links' (Pain Reliever)."
+      },
+      {
+        id: "moscow", name: "MoSCoW Prioritization", category: "Product", tags: ["Early-Stage", "Prioritization"], time: "15 min", related: ["rice", "kano"],
+        summary: "Scope an MVP or release cleanly by forcing trade-offs into four buckets.",
+        pillars: "Must Have · Should Have · Could Have · Won't Have",
+        whenToUse: "When locking scope before a launch deadline so nice-to-haves don't delay shipping.",
+        example: "For v1 of a habit app, check-in toggles are Must Have; dark mode is Could Have; social leaderboards are Won't Have."
+      },
+      {
+        id: "heart", name: "Google HEART Framework", category: "Product", tags: ["Scaling", "Retention"], time: "30 min", related: ["aarrr", "north-star"],
+        summary: "Measure user experience quality across five human-centered dimensions.",
+        pillars: "Happiness · Engagement · Adoption · Retention · Task Success",
+        whenToUse: "When evaluating UX redesigns or core workflows where revenue alone lags behind user frustration.",
+        example: "After simplifying checkout, Task Success (completion rate) rises from 74% to 91%."
+      },
+
+      // GROWTH (8)
+      {
+        id: "aarrr", name: "AARRR Pirate Metrics", category: "Growth", tags: ["Early-Stage", "Scaling", "Retention"], time: "30 min", related: ["growth-loops", "ltv-cac"],
+        summary: "Track every stage of the customer lifecycle to spot where growth leaks.",
+        pillars: "Acquisition · Activation · Retention · Referral · Revenue",
+        whenToUse: "When setting up analytics or deciding whether to fix onboarding, retention, or top-of-funnel traffic.",
+        example: "A SaaS app sees strong Acquisition but 18% Activation, so the team fixes onboarding before buying more ads."
+      },
+      {
+        id: "growth-loops", name: "Growth Loops", category: "Growth", tags: ["Scaling", "Acquisition"], time: "45 min", related: ["aarrr", "north-star"],
+        summary: "Design self-reinforcing systems where each user output drives new user input.",
+        pillars: "Input · Action · Output · Reinvestment",
+        whenToUse: "When paid ads get expensive and you want compounding organic acquisition built into the product.",
+        example: "Every time a designer shares a public Figma link with a client, the client signs up and later creates their own files."
+      },
+      {
+        id: "north-star", name: "North Star Metric", category: "Growth", tags: ["Scaling", "Retention"], time: "45 min", related: ["ost", "heart"],
+        summary: "Align teams around one leading indicator that captures delivered customer value.",
+        pillars: "Breadth · Depth · Frequency · Efficiency",
+        whenToUse: "When teams optimize conflicting vanity metrics instead of long-term customer value.",
+        example: "Spotify tracks 'Time Spent Listening' rather than app opens, because listening correlates with renewals."
+      },
+      {
+        id: "ice", name: "ICE Prioritization", category: "Growth", tags: ["Early-Stage", "Prioritization"], time: "15 min", calc: "ice", related: ["rice", "bullseye"],
+        summary: "Rank rapid growth experiments quickly when speed matters more than precision.",
+        pillars: "Impact · Confidence · Ease",
+        whenToUse: "During weekly growth sprints when you want to pick 2–3 fast A/B tests to run immediately.",
+        example: "Testing a clearer pricing headline scores 8/10 on Ease and 7/10 on Impact, beating a 6-week referral rebuild."
+      },
+      {
+        id: "hook-model", name: "Hook Model", category: "Growth", tags: ["Retention", "Early-Stage"], time: "30 min", related: ["aarrr", "growth-loops"],
+        summary: "Build ethical habit loops that bring users back without constant paid nudges.",
+        pillars: "Trigger · Action · Variable Reward · Investment",
+        whenToUse: "For consumer, learning, or productivity apps where repeat weekly usage drives retention.",
+        example: "Duolingo pairs a daily reminder (Trigger) with a 3-minute lesson (Action), streak XP (Reward), and saved progress (Investment)."
+      },
+      {
+        id: "pmf-engine", name: "Sean Ellis PMF Survey", category: "Growth", tags: ["Early-Stage", "Retention"], time: "20 min", related: ["jtbd", "stp"],
+        summary: "Quantify product-market fit by asking how disappointed users would be if you vanished.",
+        pillars: "Very Disappointed % (>=40%) · Core Benefit · Ideal Persona · Improvements",
+        whenToUse: "Before scaling marketing spend, to verify a core segment truly loves the product.",
+        example: "Superhuman segmented respondents who answered 'Very Disappointed' and doubled down on their exact workflow."
+      },
+      {
+        id: "plg-bowling", name: "Product-Led Growth (PLG)", category: "Growth", tags: ["Scaling", "B2B", "Acquisition"], time: "45 min", related: ["aarrr", "growth-loops"],
+        summary: "Let the product itself acquire, activate, and expand users before sales steps in.",
+        pillars: "Free/Freemium Entry · Time-to-Value · PQL Signals · Self-Serve Expansion",
+        whenToUse: "When selling bottoms-up tools to teams where end users can try the product in minutes.",
+        example: "Slack lets any team start free and triggers sales outreach only when usage crosses workspace seat thresholds."
+      },
+      {
+        id: "cohort-retention", name: "Cohort Retention Curve", category: "Growth", tags: ["Scaling", "Retention"], time: "30 min", related: ["aarrr", "ltv-cac"],
+        summary: "Check whether new user cohorts flatten out over time instead of churning to zero.",
+        pillars: "Signup Cohort · Day 1/7/30 Retention · Flattening Point · Expansion",
+        whenToUse: "To verify whether product improvements actually make newer user groups stick longer.",
+        example: "After adding templates, Day-30 retention flattens at 32% instead of 18%, proving real retention gain."
+      },
+
+      // STRATEGY (8)
+      {
+        id: "five-forces", name: "Porter's Five Forces", category: "Strategy", tags: ["Scaling", "B2B"], time: "45 min", related: ["swot", "seven-powers"],
+        summary: "Assess how attractive and competitive an industry is before entering or scaling.",
+        pillars: "Rivalry · New Entrants · Substitutes · Buyers · Suppliers",
+        whenToUse: "Before entering a new market, raising prices, or evaluating long-term profit potential.",
+        example: "Airlines face intense rivalry, high supplier power (aircraft makers), and price-sensitive buyers, keeping margins thin."
+      },
+      {
+        id: "swot", name: "SWOT Analysis", category: "Strategy", tags: ["Early-Stage", "Scaling"], time: "25 min", related: ["five-forces", "ansoff"],
+        summary: "Audit internal capabilities alongside external market realities.",
+        pillars: "Strengths · Weaknesses · Opportunities · Threats",
+        whenToUse: "During quarterly or annual planning to align leadership on what to lean into and what risks to hedge.",
+        example: "A local bakery pairs its strong brand (Strength) with rising office catering demand (Opportunity) to launch lunch boxes."
+      },
+      {
+        id: "blue-ocean", name: "Blue Ocean (ERRC Grid)", category: "Strategy", tags: ["Early-Stage", "Positioning"], time: "45 min", related: ["positioning-canvas", "seven-powers"],
+        summary: "Break out of crowded competition by reshaping what an industry competes on.",
+        pillars: "Eliminate · Reduce · Raise · Create",
+        whenToUse: "When competitors are stuck in a feature-or-price war and you want to unlock uncontested demand.",
+        example: "Cirque du Soleil eliminated animal acts, reduced star costs, and raised theatrical storytelling for adult audiences."
+      },
+      {
+        id: "ansoff", name: "Ansoff Matrix", category: "Strategy", tags: ["Scaling", "B2B"], time: "30 min", related: ["swot", "three-horizons"],
+        summary: "Evaluate growth risk across existing versus new products and markets.",
+        pillars: "Market Penetration · Market Development · Product Development · Diversification",
+        whenToUse: "When deciding whether to grow by selling more to current customers or expanding into new territory.",
+        example: "An accounting SaaS deepens Market Penetration first, then builds payroll (Product Development) for the same users."
+      },
+      {
+        id: "seven-powers", name: "Helmer's 7 Powers", category: "Strategy", tags: ["Scaling", "B2B"], time: "60 min", related: ["five-forces", "blue-ocean"],
+        summary: "Identify which durable moat protects your margins from copycat competitors.",
+        pillars: "Scale Economies · Network Effects · Counter-Positioning · Switching Costs · Branding · Cornered Resource · Process Power",
+        whenToUse: "When pitching investors or deciding which strategic advantage to compound over 3–5 years.",
+        example: "Vanguard used Counter-Positioning (low-fee index funds) that high-fee incumbents couldn't copy without cannibalizing revenue."
+      },
+      {
+        id: "wardley", name: "Wardley Mapping", category: "Strategy", tags: ["Scaling", "B2B"], time: "60 min", related: ["seven-powers", "three-horizons"],
+        summary: "Map value chains by user need and component maturity to decide what to build vs. buy.",
+        pillars: "User Need · Value Chain · Genesis/Custom · Product/Commodity",
+        whenToUse: "When deciding which parts of your tech stack to build in-house versus outsource to commodities.",
+        example: "A startup buys commodity auth and payments off-the-shelf so engineers focus 100% on custom AI workflows."
+      },
+      {
+        id: "three-horizons", name: "McKinsey Three Horizons", category: "Strategy", tags: ["Scaling"], time: "45 min", related: ["ansoff", "ost"],
+        summary: "Balance defending today's core revenue with seeding tomorrow's growth bets.",
+        pillars: "Horizon 1 (Core Business) · Horizon 2 (Emerging Growth) · Horizon 3 (Future Options)",
+        whenToUse: "During annual budgeting so R&D isn't starved by short-term sales targets.",
+        example: "A SaaS company allocates 70% to core product (H1), 20% to a new enterprise tier (H2), and 10% to AI R&D (H3)."
+      },
+      {
+        id: "playing-to-win", name: "Playing to Win", category: "Strategy", tags: ["Scaling", "B2B"], time: "60 min", related: ["stp", "seven-powers"],
+        summary: "Turn vague strategy slogans into five concrete, interlocking choices.",
+        pillars: "Winning Aspiration · Where to Play · How to Win · Core Capabilities · Management Systems",
+        whenToUse: "When a strategy doc feels like a wish list and needs explicit 'where we will NOT play' boundaries.",
+        example: "A software firm chooses mid-market healthcare (Where to Play) and HIPAA-ready templates (How to Win)."
+      },
+
+      // FINANCE (8)
+      {
+        id: "ltv-cac", name: "Unit Economics (LTV : CAC)", category: "Finance", tags: ["Early-Stage", "Scaling", "Pricing"], time: "20 min", calc: "ltv-cac", related: ["rule-of-40", "aarrr"],
+        summary: "Measure whether each customer brings in more value than it costs to acquire them.",
+        pillars: "Lifetime Value · Customer Acquisition Cost · Payback Period",
+        whenToUse: "Before scaling ad spend or sales hiring, to confirm your growth engine actually makes money.",
+        example: "If acquiring a customer costs $300 (CAC) and generates $1,200 gross margin (LTV), a 4:1 ratio signals healthy economics."
+      },
+      {
+        id: "rule-of-40", name: "Rule of 40", category: "Finance", tags: ["Scaling", "Valuation", "B2B"], time: "15 min", calc: "rule-of-40", related: ["ltv-cac", "burn-multiple"],
+        summary: "Balance growth speed and profitability in subscription and software businesses.",
+        pillars: "Revenue Growth % + Profit Margin % >= 40%",
+        whenToUse: "When evaluating SaaS health or deciding how aggressively to trade profit for faster growth.",
+        example: "A company growing 35% YoY with a 10% free-cash-flow margin scores 45%, clearing the Rule of 40 benchmark."
+      },
+      {
+        id: "dupont", name: "DuPont Analysis", category: "Finance", tags: ["Scaling", "Valuation"], time: "25 min", related: ["rule-of-40", "zbb"],
+        summary: "Break Return on Equity into operational, asset, and leverage drivers.",
+        pillars: "Net Profit Margin · Asset Turnover · Financial Leverage",
+        whenToUse: "When comparing two profitable companies to see whether returns come from efficiency or debt.",
+        example: "A grocery chain achieves strong ROE through high Asset Turnover even with a thin 2–3% Net Profit Margin."
+      },
+      {
+        id: "zbb", name: "Zero-Based Budgeting", category: "Finance", tags: ["Scaling", "Budgeting"], time: "45 min", related: ["burn-multiple", "three-horizons"],
+        summary: "Justify every expense from scratch each cycle instead of adjusting last year's budget.",
+        pillars: "Decision Packages · Cost-Benefit Ranking · Zero Baseline",
+        whenToUse: "When costs have crept up over time and you need to reallocate capital toward highest-impact priorities.",
+        example: "Instead of +5% across departments, a team reviews every SaaS subscription from $0 and cuts unused tools."
+      },
+      {
+        id: "burn-multiple", name: "Burn Multiple", category: "Finance", tags: ["Early-Stage", "Fundraising"], time: "15 min", related: ["ltv-cac", "rule-of-40"],
+        summary: "Measure how much cash a startup burns to generate each dollar of net new ARR.",
+        pillars: "Net Burn · Net New ARR · Capital Efficiency (< 1.5x Strong)",
+        whenToUse: "During fundraising prep or runway reviews to prove growth isn't just bought with unsustainable burn.",
+        example: "Burning $600K in a quarter while adding $500K net new ARR yields a 1.2x Burn Multiple—strong capital efficiency."
+      },
+      {
+        id: "van-westendorp", name: "Van Westendorp Pricing", category: "Finance", tags: ["Early-Stage", "Pricing"], time: "30 min", related: ["4ps", "ltv-cac"],
+        summary: "Find the acceptable price range directly from four customer perception questions.",
+        pillars: "Too Cheap · Bargain · Getting Expensive · Too Expensive",
+        whenToUse: "When pricing a new product and you want data-backed guardrails instead of guessing.",
+        example: "Surveying 80 target buyers reveals $29–$49/mo as the optimal price range with minimal pushback."
+      },
+      {
+        id: "dcf", name: "Discounted Cash Flow (DCF)", category: "Finance", tags: ["Scaling", "Valuation"], time: "60 min", related: ["dupont", "rule-of-40"],
+        summary: "Value a business or project by discounting its projected future cash flows to today.",
+        pillars: "Free Cash Flow · Discount Rate (WACC) · Terminal Value · Net Present Value",
+        whenToUse: "When valuing an acquisition, major capital project, or mature cash-generating business.",
+        example: "An acquirer projects 5-year cash flows, discounts at 10% WACC, and compares total NPV against the asking price."
+      },
+      {
+        id: "nrr", name: "Net Revenue Retention (NRR)", category: "Finance", tags: ["Scaling", "Retention", "B2B"], time: "20 min", related: ["cohort-retention", "ltv-cac"],
+        summary: "Track whether existing customers spend more over time than you lose to churn.",
+        pillars: "Starting ARR · Expansion ARR · Contraction · Churned ARR",
+        whenToUse: "For SaaS and subscription businesses where seat expansion and upsells drive compounding revenue.",
+        example: "With $100K starting ARR, $25K expansion, and $8K churn, NRR is 117%—you grow even without new logos."
+      }
+    ];
+
+    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const STORAGE_KEY = "frameworks_library_workspace_v2";
+    const categories = ["All", "Saved", "Marketing", "Product", "Growth", "Strategy", "Finance"];
+
+    function normalizeState(s) {
+      const safeId = (v) => String(v ?? "").replace(/[^\w-]/g, "").slice(0, 60);
+      const plain = (v) => (v && typeof v === "object" && !Array.isArray(v) ? v : {});
+      const projects = (Array.isArray(s && s.projects) ? s.projects : []).map((p, i) => ({
+        id: safeId(p && p.id) || "proj-" + i,
+        name: String((p && p.name) || "Untitled").slice(0, 80),
+        favorites: Array.isArray(p && p.favorites) ? p.favorites.map(safeId) : [],
+        notes: plain(p && p.notes),
+        worksheets: plain(p && p.worksheets)
+      }));
+      const custom = (Array.isArray(s && s.customFrameworks) ? s.customFrameworks : [])
+        .filter((f) => f && typeof f === "object")
+        .map((f, i) => ({
+          id: safeId(f.id) || "custom-" + Date.now() + "-" + i,
+          name: String(f.name || "Untitled"),
+          category: ["Marketing", "Product", "Growth", "Strategy", "Finance"].includes(f.category) ? f.category : "Strategy",
+          tags: Array.isArray(f.tags) ? f.tags.map(String) : ["Custom"],
+          time: String(f.time || "30 min"),
+          summary: String(f.summary || ""),
+          pillars: String(f.pillars || ""),
+          whenToUse: String(f.whenToUse || ""),
+          example: String(f.example || ""),
+          isCustom: true
+        }));
+      if (!projects.length) return createDefaultState();
+      const active = projects.some((p) => p.id === s.activeProjectId) ? s.activeProjectId : projects[0].id;
+      return { activeProjectId: active, projects, customFrameworks: custom };
+    }
+
+    function createDefaultState() {
+      return {
+        activeProjectId: "default",
+        projects: [
+          {
+            id: "default",
+            name: "Main Project",
+            favorites: [],
+            notes: {},
+            worksheets: {}
+          }
+        ],
+        customFrameworks: []
+      };
+    }
+
+    function loadAppState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createDefaultState();
+        const parsed = JSON.parse(raw);
+        if (!parsed || !Array.isArray(parsed.projects) || parsed.projects.length === 0) {
+          return createDefaultState();
+        }
+        return normalizeState(parsed);
+      } catch (err) {
+        return createDefaultState();
+      }
+    }
+
+    let appState = loadAppState();
+    let activeCategory = "All";
+    let activeTag = "All";
+    let searchQuery = "";
+    let activeModalId = null;
+    let lastFocusEl = null;
+    let refreshTimer = null;
+    let activeModalTab = "playbook";
+    let toastTimer = null;
+
+    function saveAppState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (err) {
+        // Ignore storage errors
+      }
+    }
+
+    function getActiveProject() {
+      return appState.projects.find((p) => p.id === appState.activeProjectId) || appState.projects[0];
+    }
+
+    function getAllFrameworks() {
+      return [...appState.customFrameworks, ...builtInFrameworks];
+    }
+
+
+    const THEME_KEY = "frameworks_library_theme_v1";
+    const themeToggleBtnEl = document.getElementById("theme-toggle-btn");
+
+    function applyTheme(mode) {
+      const isDark = mode === "dark";
+      document.body.classList.toggle("dark", isDark);
+      themeToggleBtnEl.textContent = isDark ? "Light mode" : "Night mode";
+      try {
+        localStorage.setItem(THEME_KEY, mode);
+      } catch (err) {}
+    }
+
+    let savedTheme = "dark";
+    try {
+      savedTheme = localStorage.getItem(THEME_KEY) || "dark";
+    } catch (err) {}
+    applyTheme(savedTheme);
+
+    themeToggleBtnEl.addEventListener("click", () => {
+      const next = document.body.classList.contains("dark") ? "light" : "dark";
+      applyTheme(next);
+    });
+
+    const projectSelectEl = document.getElementById("project-select");
+    const projectStatsEl = document.getElementById("project-stats");
+    const newProjectBtnEl = document.getElementById("new-project-btn");
+    const filterBarEl = document.getElementById("filter-bar");
+    const searchInputEl = document.getElementById("search-input");
+    const tagSelectEl = document.getElementById("tag-select");
+    const resultsMetaEl = document.getElementById("results-meta");
+    const listEl = document.getElementById("framework-list");
+
+    const modalBackdropEl = document.getElementById("modal-backdrop");
+    const modalBadgeEl = document.getElementById("modal-badge");
+    const modalTitleEl = document.getElementById("modal-title");
+    const modalSummaryEl = document.getElementById("modal-summary");
+    const modalPillarsEl = document.getElementById("modal-pillars");
+    const modalWhenEl = document.getElementById("modal-when");
+    const modalExampleEl = document.getElementById("modal-example");
+    const modalRelatedEl = document.getElementById("modal-related");
+    const tabPlaybookEl = document.getElementById("tab-playbook");
+    const tabWorksheetEl = document.getElementById("tab-worksheet");
+    const calcContainerEl = document.getElementById("calculator-container");
+    const canvasFieldsEl = document.getElementById("canvas-fields-container");
+    const modalNotesEl = document.getElementById("modal-notes");
+    const notesStatusEl = document.getElementById("notes-status");
+    const modalFavBtnEl = document.getElementById("modal-fav-btn");
+    const modalDeleteBtnEl = document.getElementById("modal-delete-btn");
+    const copyMdBtnEl = document.getElementById("copy-md-btn");
+    const modalCloseBtnEl = document.getElementById("modal-close-btn");
+
+    const exportBtnEl = document.getElementById("export-btn");
+    const importBtnEl = document.getElementById("import-btn");
+    const importFileInputEl = document.getElementById("import-file-input");
+
+    const openFinderBtnEl = document.getElementById("open-finder-btn");
+    const finderBackdropEl = document.getElementById("finder-backdrop");
+    const finderCloseBtnEl = document.getElementById("finder-close-btn");
+    const finderGoalEl = document.getElementById("finder-goal");
+    const finderStageEl = document.getElementById("finder-stage");
+    const finderTimeEl = document.getElementById("finder-time");
+    const finderResultsEl = document.getElementById("finder-results");
+
+    const openAddBtnEl = document.getElementById("open-add-btn");
+    const addModalBackdropEl = document.getElementById("add-modal-backdrop");
+    const addCloseBtnEl = document.getElementById("add-close-btn");
+    const addCancelBtnEl = document.getElementById("add-cancel-btn");
+    const addFormEl = document.getElementById("add-framework-form");
+
+    const projectModalBackdropEl = document.getElementById("project-modal-backdrop");
+    const projectCloseBtnEl = document.getElementById("project-close-btn");
+    const projectCancelBtnEl = document.getElementById("project-cancel-btn");
+    const newProjectFormEl = document.getElementById("new-project-form");
+    const toastEl = document.getElementById("toast");
+
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2400);
+    }
+
+    function scheduleRefresh() {
+      clearTimeout(refreshTimer);
+      refreshTimer = setTimeout(() => { renderProjectBar(); renderFrameworks(); }, 300);
+    }
+
+    function renderProjectBar() {
+      const proj = getActiveProject();
+      projectSelectEl.innerHTML = appState.projects
+        .map((p) => `<option value="${esc(p.id)}" ${p.id === proj.id ? "selected" : ""}>${esc(p.name)}</option>`)
+        .join("");
+
+      const savedCount = proj.favorites.length;
+      const wsCount = Object.keys(proj.worksheets).length;
+      const notesCount = Object.keys(proj.notes).length;
+      projectStatsEl.textContent = `${savedCount} starred · ${wsCount} worksheets · ${notesCount} notes`;
+    }
+
+    function renderTagsDropdown() {
+      const tags = new Set();
+      getAllFrameworks().forEach((fw) => (fw.tags || []).forEach((t) => tags.add(t)));
+      const sorted = ["All", ...[...tags].sort()];
+      tagSelectEl.innerHTML = sorted
+        .map((t) => `<option value="${esc(t)}" ${t === activeTag ? "selected" : ""}>${t === "All" ? "All tags" : esc(t)}</option>`)
+        .join("");
+    }
+
+    function renderFilters() {
+      const proj = getActiveProject();
+      filterBarEl.innerHTML = categories
+        .map((cat) => {
+          const label = cat === "Saved" ? `★ Saved (${proj.favorites.length})` : cat;
+          return `
+            <button type="button" class="filter-btn ${cat === activeCategory ? "active" : ""}" data-category="${cat}">
+              ${label}
+            </button>
+          `;
+        })
+        .join("");
+    }
+
+    function hasSavedWork(fwId) {
+      const proj = getActiveProject();
+      const hasNote = Boolean(proj.notes[fwId] && proj.notes[fwId].trim());
+      const ws = proj.worksheets[fwId];
+      const hasWs = ws && Object.values(ws).some((v) => String(v).trim() !== "");
+      return hasNote || hasWs;
+    }
+
+    function renderFrameworks() {
+      const proj = getActiveProject();
+      const favSet = new Set(proj.favorites);
+      const all = getAllFrameworks();
+      const query = searchQuery.trim().toLowerCase();
+
+      const filtered = all.filter((fw) => {
+        const matchesCat =
+          activeCategory === "All" ||
+          (activeCategory === "Saved" ? favSet.has(fw.id) : fw.category === activeCategory);
+        const matchesTag = activeTag === "All" || (fw.tags || []).includes(activeTag);
+        const noteText = (proj.notes[fw.id] || "").toLowerCase();
+        const tagsText = (fw.tags || []).join(" ").toLowerCase();
+        const matchesSearch =
+          !query ||
+          fw.name.toLowerCase().includes(query) ||
+          fw.summary.toLowerCase().includes(query) ||
+          fw.pillars.toLowerCase().includes(query) ||
+          fw.category.toLowerCase().includes(query) ||
+          tagsText.includes(query) ||
+          noteText.includes(query);
+        return matchesCat && matchesTag && matchesSearch;
+      });
+
+      resultsMetaEl.textContent = `Showing ${filtered.length} of ${all.length} frameworks`;
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = activeCategory === "Saved" && !query
+        ? `<div class="empty-state">Nothing saved in this project yet. Star a framework and it will show up here.</div>`
+        : `<div class="empty-state">No frameworks match these filters. Clear the search or switch to <strong>All</strong>.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered
+        .map((fw) => {
+          const isFav = favSet.has(fw.id);
+          const worked = hasSavedWork(fw.id);
+          const tagsStr = (fw.tags || []).slice(0, 2).join(" · ");
+          return `
+            <article class="card cat-${fw.category.toLowerCase()}${worked ? " has-work" : ""}" data-id="${esc(fw.id)}" tabindex="0" role="button" aria-label="Open ${esc(fw.name)}">
+              <div class="card-top">
+                <div class="badge-group">
+                  <span class="badge badge-${fw.category.toLowerCase()}">${fw.category}</span>
+                  ${fw.isCustom ? '<span class="badge badge-custom">Custom</span>' : ""}
+                  ${worked ? '<span class="badge badge-saved-work">In progress</span>' : ""}
+                </div>
+                <button
+                  type="button"
+                  class="fav-btn ${isFav ? "is-fav" : ""}"
+                  data-fav-id="${esc(fw.id)}"
+                  aria-pressed="${isFav}"
+                  aria-label="${isFav ? "Remove from saved" : "Save framework"}"
+                >
+                  ${isFav ? "★" : "☆"}
+                </button>
+              </div>
+              <h2>${esc(fw.name)}</h2>
+              <p>${esc(fw.summary)}</p>
+              <div class="card-meta-row">
+                ${fw.time ? `<span>${esc(fw.time)}</span>` : ""}
+                ${tagsStr ? `<span>· ${esc(tagsStr)}</span>` : ""}
+                ${fw.calc ? `<span>· Calculator</span>` : ""}
+              </div>
+              <div class="pillars"><strong>Key parts:</strong> ${esc(fw.pillars)}</div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    function setModalTab(tab) {
+      activeModalTab = tab;
+      document.querySelectorAll(".tab-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.tab === tab);
+        b.setAttribute("aria-selected", String(b.dataset.tab === tab));
+      });
+      tabPlaybookEl.style.display = tab === "playbook" ? "block" : "none";
+      tabWorksheetEl.style.display = tab === "worksheet" ? "block" : "none";
+    }
+
+    function renderCalculator(fw) {
+      if (!fw.calc) {
+        calcContainerEl.style.display = "none";
+        calcContainerEl.innerHTML = "";
+        return;
+      }
+      const proj = getActiveProject();
+      const ws = proj.worksheets[fw.id] || {};
+      calcContainerEl.style.display = "block";
+
+      if (fw.calc === "rice") {
+        const r = Number(ws.calc_r ?? 1000);
+        const i = Number(ws.calc_i ?? 2);
+        const c = Number(ws.calc_c ?? 80);
+        const e = Number(ws.calc_e ?? 2);
+        const score = e > 0 ? Math.round((r * i * (c / 100)) / e) : 0;
+        calcContainerEl.innerHTML = `
+          <div class="modal-section">
+            <h3>Live RICE Calculator</h3>
+            <div class="calc-grid">
+              <div class="form-group"><label>Reach (users/mo)</label><input type="number" data-calc="calc_r" value="${r}" min="0" /></div>
+              <div class="form-group"><label>Impact (0.25–3)</label><input type="number" data-calc="calc_i" value="${i}" step="0.25" min="0.25" max="3" /></div>
+              <div class="form-group"><label>Confidence (%)</label><input type="number" data-calc="calc_c" value="${c}" min="1" max="100" /></div>
+              <div class="form-group"><label>Effort (person-wks)</label><input type="number" data-calc="calc_e" value="${e}" step="0.5" min="0.5" /></div>
+            </div>
+            <div class="calc-result"><span>RICE Priority Score</span><span id="calc-output" class="calc-score">${score.toLocaleString()}</span></div>
+          </div>
+        `;
+      } else if (fw.calc === "ice") {
+        const i = Number(ws.calc_i ?? 8);
+        const c = Number(ws.calc_c ?? 7);
+        const e = Number(ws.calc_e ?? 8);
+        const score = ((i + c + e) / 3).toFixed(1);
+        calcContainerEl.innerHTML = `
+          <div class="modal-section">
+            <h3>Live ICE Calculator</h3>
+            <div class="calc-grid">
+              <div class="form-group"><label>Impact (1–10)</label><input type="number" data-calc="calc_i" value="${i}" min="1" max="10" /></div>
+              <div class="form-group"><label>Confidence (1–10)</label><input type="number" data-calc="calc_c" value="${c}" min="1" max="10" /></div>
+              <div class="form-group"><label>Ease (1–10)</label><input type="number" data-calc="calc_e" value="${e}" min="1" max="10" /></div>
+            </div>
+            <div class="calc-result"><span>ICE Average Score</span><span id="calc-output" class="calc-score">${score} / 10</span></div>
+          </div>
+        `;
+      } else if (fw.calc === "ltv-cac") {
+        const arpu = Number(ws.calc_arpu ?? 100);
+        const gm = Number(ws.calc_gm ?? 80);
+        const churn = Number(ws.calc_churn ?? 5);
+        const cac = Number(ws.calc_cac ?? 400);
+        const ltv = churn > 0 ? Math.round((arpu * (gm / 100)) / (churn / 100)) : 0;
+        const ratio = cac > 0 ? (ltv / cac).toFixed(1) : "0.0";
+        const payback = arpu * (gm / 100) > 0 ? (cac / (arpu * (gm / 100))).toFixed(1) : "—";
+        calcContainerEl.innerHTML = `
+          <div class="modal-section">
+            <h3>Live LTV : CAC Calculator</h3>
+            <div class="calc-grid">
+              <div class="form-group"><label>Monthly ARPU ($)</label><input type="number" data-calc="calc_arpu" value="${arpu}" min="0" /></div>
+              <div class="form-group"><label>Gross Margin (%)</label><input type="number" data-calc="calc_gm" value="${gm}" min="1" max="100" /></div>
+              <div class="form-group"><label>Monthly Churn (%)</label><input type="number" data-calc="calc_churn" value="${churn}" step="0.5" min="0.5" max="100" /></div>
+              <div class="form-group"><label>CAC ($)</label><input type="number" data-calc="calc_cac" value="${cac}" min="1" /></div>
+            </div>
+            <div class="calc-result">
+              <span>LTV: $${ltv.toLocaleString()} · Payback: ${payback} mo</span>
+              <span id="calc-output" class="calc-score">${ratio} : 1</span>
+            </div>
+          </div>
+        `;
+      } else if (fw.calc === "rule-of-40") {
+        const g = Number(ws.calc_g ?? 35);
+        const m = Number(ws.calc_m ?? 10);
+        const total = g + m;
+        calcContainerEl.innerHTML = `
+          <div class="modal-section">
+            <h3>Live Rule of 40 Checker</h3>
+            <div class="calc-grid">
+              <div class="form-group"><label>YoY Revenue Growth (%)</label><input type="number" data-calc="calc_g" value="${g}" /></div>
+              <div class="form-group"><label>Profit / FCF Margin (%)</label><input type="number" data-calc="calc_m" value="${m}" /></div>
+            </div>
+            <div class="calc-result">
+              <span>${total >= 40 ? "Clears the Rule of 40" : "Below the 40% benchmark"}</span>
+              <span id="calc-output" class="calc-score">${total}%</span>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function renderWorksheetFields(fw) {
+      const proj = getActiveProject();
+      const ws = proj.worksheets[fw.id] || {};
+      const parts = fw.pillars.split("·").map((s) => s.trim()).filter(Boolean);
+
+      canvasFieldsEl.innerHTML = parts
+        .map((part, idx) => {
+          const key = `part_${idx}`;
+          return `
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="ws-${key}">${esc(part)}</label>
+              <textarea id="ws-${key}" data-ws-key="${key}" rows="2" placeholder="Add your ${esc(part)} for ${esc(proj.name)}">${esc(ws[key] || "")}</textarea>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function openModal(id) {
+      const fw = getAllFrameworks().find((item) => item.id === id);
+      if (!fw) return;
+
+      const proj = getActiveProject();
+      lastFocusEl = document.activeElement;
+      activeModalId = id;
+      modalBadgeEl.className = `badge badge-${fw.category.toLowerCase()}`;
+      modalBadgeEl.textContent = fw.category;
+      modalTitleEl.textContent = fw.name;
+      modalSummaryEl.textContent = fw.summary;
+      modalPillarsEl.textContent = fw.pillars;
+      modalWhenEl.textContent = fw.whenToUse || "No usage notes added yet.";
+      modalExampleEl.textContent = fw.example || "No example added yet.";
+      modalDeleteBtnEl.style.display = fw.isCustom ? "inline-block" : "none";
+
+      const all = getAllFrameworks();
+      const relHtml = (fw.related || [])
+        .map((rid) => all.find((x) => x.id === rid))
+        .filter(Boolean)
+        .map((r) => `<button type="button" class="related-chip" data-open-id="${esc(r.id)}">${esc(r.name)}</button>`)
+        .join("");
+      modalRelatedEl.innerHTML = relHtml || '<span style="font-size:0.85rem;color:var(--mute);">No linked frameworks.</span>';
+
+      modalNotesEl.value = proj.notes[id] || "";
+      notesStatusEl.textContent = proj.notes[id] ? "Saved" : "";
+      renderCalculator(fw);
+      renderWorksheetFields(fw);
+      syncModalFavButton();
+      setModalTab("playbook");
+      modalBackdropEl.classList.add("open");
+      modalCloseBtnEl.focus();
+    }
+
+    function closeModal() {
+      activeModalId = null;
+      modalBackdropEl.classList.remove("open");
+      if (lastFocusEl && document.contains(lastFocusEl)) lastFocusEl.focus();
+    }
+
+    function syncModalFavButton() {
+      if (!activeModalId) return;
+      const proj = getActiveProject();
+      const isFav = proj.favorites.includes(activeModalId);
+      modalFavBtnEl.classList.toggle("is-fav", isFav);
+      modalFavBtnEl.textContent = isFav ? "★" : "☆";
+      modalFavBtnEl.setAttribute("aria-pressed", String(isFav));
+    }
+
+    function toggleFavorite(id) {
+      const proj = getActiveProject();
+      const idx = proj.favorites.indexOf(id);
+      if (idx >= 0) proj.favorites.splice(idx, 1);
+      else proj.favorites.push(id);
+      saveAppState();
+      renderProjectBar();
+      renderFilters();
+      renderFrameworks();
+      syncModalFavButton();
+    }
+
+    function copyMarkdownSummary() {
+      if (!activeModalId) return;
+      const fw = getAllFrameworks().find((x) => x.id === activeModalId);
+      if (!fw) return;
+      const proj = getActiveProject();
+      const ws = proj.worksheets[fw.id] || {};
+      const parts = fw.pillars.split("·").map((s) => s.trim()).filter(Boolean);
+
+      let md = `# ${fw.name} (${fw.category})\nProject: ${proj.name}\n\n${fw.summary}\n\n`;
+      parts.forEach((p, idx) => {
+        const val = ws[`part_${idx}`];
+        md += `## ${p}\n${val ? val : "_Not filled yet_"}\n\n`;
+      });
+      if (proj.notes[fw.id]) {
+        md += `## Notes\n${proj.notes[fw.id]}\n`;
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(md).then(() => showToast("Copied Markdown to clipboard")).catch(() => fallbackCopy(md));
+      } else {
+        fallbackCopy(md);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("Copied Markdown to clipboard");
+      } catch (e) {
+        showToast("Could not copy automatically");
+      }
+      document.body.removeChild(ta);
+    }
+
+    function renderFinderResults() {
+      const goal = finderGoalEl.value;
+      const stage = finderStageEl.value;
+      const timePref = finderTimeEl.value;
+
+      const scored = getAllFrameworks()
+        .map((fw) => {
+          let score = 0;
+          if (fw.category === goal) score += 10;
+          if (stage !== "Any" && (fw.tags || []).includes(stage)) score += 4;
+          const mins = parseInt(fw.time || "30", 10);
+          if (timePref === "quick" && mins <= 30) score += 3;
+          if (timePref === "deep" && mins >= 45) score += 3;
+          return { fw, score };
+        })
+        .sort((a, b) => b.score - a.score)
+        .slice(0, 3);
+
+      finderResultsEl.innerHTML = scored
+        .map(
+          ({ fw }) => `
+            <div class="rec-item">
+              <div>
+                <strong>${esc(fw.name)}</strong> <span class="badge badge-${fw.category.toLowerCase()}">${fw.category}</span>
+                <div style="font-size:0.84rem;color:var(--body);margin-top:2px;">${esc(fw.summary)}</div>
+              </div>
+              <button type="button" class="primary-btn small-btn" data-open-id="${esc(fw.id)}">Open</button>
+            </div>
+          `
+        )
+        .join("");
+    }
+
+    // Event Listeners
+    projectSelectEl.addEventListener("change", (e) => {
+      appState.activeProjectId = e.target.value;
+      saveAppState();
+      renderProjectBar();
+      renderFilters();
+      renderFrameworks();
+      showToast("Switched to " + getActiveProject().name);
+    });
+
+    newProjectBtnEl.addEventListener("click", () => {
+      projectModalBackdropEl.classList.add("open");
+      document.getElementById("new-project-name").focus();
+    });
+    projectCloseBtnEl.addEventListener("click", () => projectModalBackdropEl.classList.remove("open"));
+    projectCancelBtnEl.addEventListener("click", () => projectModalBackdropEl.classList.remove("open"));
+
+    newProjectFormEl.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("new-project-name").value.trim();
+      if (!name) return;
+      const newProj = { id: "proj-" + Date.now(), name, favorites: [], notes: {}, worksheets: {} };
+      appState.projects.push(newProj);
+      appState.activeProjectId = newProj.id;
+      saveAppState();
+      newProjectFormEl.reset();
+      projectModalBackdropEl.classList.remove("open");
+      renderProjectBar();
+      renderFilters();
+      renderFrameworks();
+      showToast("Created project: " + name);
+    });
+
+    filterBarEl.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-category]");
+      if (!btn) return;
+      activeCategory = btn.dataset.category;
+      renderFilters();
+      renderFrameworks();
+    });
+
+    tagSelectEl.addEventListener("change", (e) => {
+      activeTag = e.target.value;
+      renderFrameworks();
+    });
+
+    searchInputEl.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderFrameworks();
+    });
+
+    listEl.addEventListener("click", (e) => {
+      const favBtn = e.target.closest("button[data-fav-id]");
+      if (favBtn) {
+        e.stopPropagation();
+        toggleFavorite(favBtn.dataset.favId);
+        return;
+      }
+      const card = e.target.closest("article[data-id]");
+      if (card) openModal(card.dataset.id);
+    });
+    listEl.addEventListener("keydown", (e) => {
+      if ((e.key === "Enter" || e.key === " ") && e.target.matches("article[data-id]")) {
+        e.preventDefault();
+        openModal(e.target.dataset.id);
+      }
+    });
+
+    document.querySelector(".modal-tabs").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-tab]");
+      if (btn) setModalTab(btn.dataset.tab);
+    });
+
+    modalRelatedEl.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-open-id]");
+      if (btn) openModal(btn.dataset.openId);
+    });
+
+    calcContainerEl.addEventListener("input", (e) => {
+      const input = e.target.closest("input[data-calc]");
+      if (!input || !activeModalId) return;
+      const proj = getActiveProject();
+      if (!proj.worksheets[activeModalId]) proj.worksheets[activeModalId] = {};
+      proj.worksheets[activeModalId][input.dataset.calc] = input.value;
+      saveAppState();
+      const fw = getAllFrameworks().find((x) => x.id === activeModalId);
+      if (fw) {
+        const focusAttr = input.dataset.calc;
+        renderCalculator(fw);
+        const restored = calcContainerEl.querySelector(`input[data-calc="${focusAttr}"]`);
+        if (restored) {
+          restored.value = input.value;
+          restored.focus();
+          const len = restored.value.length;
+          restored.setSelectionRange(len, len);
+        }
+      }
+      scheduleRefresh();
+    });
+
+    canvasFieldsEl.addEventListener("input", (e) => {
+      const ta = e.target.closest("textarea[data-ws-key]");
+      if (!ta || !activeModalId) return;
+      const proj = getActiveProject();
+      if (!proj.worksheets[activeModalId]) proj.worksheets[activeModalId] = {};
+      proj.worksheets[activeModalId][ta.dataset.wsKey] = ta.value;
+      saveAppState();
+      scheduleRefresh();
+    });
+
+    modalNotesEl.addEventListener("input", (e) => {
+      if (!activeModalId) return;
+      const proj = getActiveProject();
+      if (e.target.value.trim()) {
+        proj.notes[activeModalId] = e.target.value;
+        notesStatusEl.textContent = "Saved";
+      } else {
+        delete proj.notes[activeModalId];
+        notesStatusEl.textContent = "";
+      }
+      saveAppState();
+      scheduleRefresh();
+    });
+
+    modalFavBtnEl.addEventListener("click", () => {
+      if (activeModalId) toggleFavorite(activeModalId);
+    });
+
+    copyMdBtnEl.addEventListener("click", copyMarkdownSummary);
+
+    modalDeleteBtnEl.addEventListener("click", () => {
+      if (!activeModalId) return;
+      if (!confirm("Delete this custom framework and its notes in every project?")) return;
+      appState.customFrameworks = appState.customFrameworks.filter((fw) => fw.id !== activeModalId);
+      appState.projects.forEach((p) => {
+        p.favorites = p.favorites.filter((id) => id !== activeModalId);
+        delete p.notes[activeModalId];
+        delete p.worksheets[activeModalId];
+      });
+      saveAppState();
+      closeModal();
+      renderProjectBar();
+      renderFilters();
+      renderFrameworks();
+      showToast("Custom framework deleted");
+    });
+
+    modalCloseBtnEl.addEventListener("click", closeModal);
+    modalBackdropEl.addEventListener("click", (e) => {
+      if (e.target === modalBackdropEl) closeModal();
+    });
+
+    openFinderBtnEl.addEventListener("click", () => {
+      renderFinderResults();
+      finderBackdropEl.classList.add("open");
+    });
+    finderCloseBtnEl.addEventListener("click", () => finderBackdropEl.classList.remove("open"));
+    finderBackdropEl.addEventListener("click", (e) => {
+      if (e.target === finderBackdropEl) finderBackdropEl.classList.remove("open");
+    });
+    [finderGoalEl, finderStageEl, finderTimeEl].forEach((el) => el.addEventListener("change", renderFinderResults));
+    finderResultsEl.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-open-id]");
+      if (!btn) return;
+      finderBackdropEl.classList.remove("open");
+      openModal(btn.dataset.openId);
+    });
+
+    exportBtnEl.addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "frameworks-library-workspace-" + new Date().toISOString().slice(0, 10) + ".json";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Workspace exported");
+    });
+
+    importBtnEl.addEventListener("click", () => importFileInputEl.click());
+    importFileInputEl.addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const imported = JSON.parse(reader.result);
+          if (imported && Array.isArray(imported.projects) && imported.projects.length > 0) {
+            if (!confirm("Importing replaces your current workspace. Continue?")) return;
+            appState = normalizeState(imported);
+            saveAppState();
+            renderProjectBar();
+            renderTagsDropdown();
+            renderFilters();
+            renderFrameworks();
+            showToast("Workspace imported");
+          } else {
+            showToast("Invalid backup file format");
+          }
+        } catch (err) {
+          showToast("Could not read JSON file");
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = "";
+    });
+
+    openAddBtnEl.addEventListener("click", () => {
+      addModalBackdropEl.classList.add("open");
+      document.getElementById("fw-name").focus();
+    });
+    addCloseBtnEl.addEventListener("click", () => addModalBackdropEl.classList.remove("open"));
+    addCancelBtnEl.addEventListener("click", () => addModalBackdropEl.classList.remove("open"));
+    addModalBackdropEl.addEventListener("click", (e) => {
+      if (e.target === addModalBackdropEl) addModalBackdropEl.classList.remove("open");
+    });
+
+    addFormEl.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const fw = {
+        id: "custom-" + Date.now(),
+        name: document.getElementById("fw-name").value.trim(),
+        category: document.getElementById("fw-category").value,
+        tags: ["Custom"],
+        time: "30 min",
+        summary: document.getElementById("fw-summary").value.trim(),
+        pillars: document.getElementById("fw-pillars").value.trim(),
+        whenToUse: document.getElementById("fw-when").value.trim(),
+        example: document.getElementById("fw-example").value.trim(),
+        isCustom: true
+      };
+      if (!fw.name || !fw.summary || !fw.pillars) return;
+      appState.customFrameworks.unshift(fw);
+      saveAppState();
+      addFormEl.reset();
+      addModalBackdropEl.classList.remove("open");
+      renderTagsDropdown();
+      renderFrameworks();
+      showToast("Added " + fw.name);
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        if (activeModalId) closeModal();
+        finderBackdropEl.classList.remove("open");
+        addModalBackdropEl.classList.remove("open");
+        projectModalBackdropEl.classList.remove("open");
+      }
+    });
+
+    renderProjectBar();
+    renderTagsDropdown();
+    renderFilters();
+    renderFrameworks();
+  </script>
+</body>
+</html>
